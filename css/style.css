@@ -1,0 +1,219 @@
+/* 0. DESIGN TOKENS (E1): keep at the top. The lavender primary color is written ONCE here. */
+:root{
+  color-scheme:light;
+  --color-primary:#c4b5fd;            /* lavender (brand color) */
+  --color-bg:var(--color-primary);    /* page background: lavender in light mode */
+  --color-ink:#000000;                /* text and borders */
+  --color-surface:#e9e3ff;
+  --color-accent:#3df2f2;             /* cyan highlight */
+  --color-on-accent:#000000;          /* text on top of the accent */
+  --color-hover:#ff8ad8;               /* pink: used by every hover state (cyan is for the current page and highlights) */
+  --color-code-bg:#000000;
+  --color-code-text:#e9e3ff;
+  --art-filter:none;
+  /* Scroll sky: space (top) -> atmosphere (middle) -> ground (bottom) */
+  --sky-space-top:#0d0b1f;
+  --sky-space-bottom:#2a2250;
+  --sky-air-top:#4338a8;
+  --sky-air-bottom:#f09ac0;
+  --sky-ground-top:#79aeff;
+  --sky-ground-bottom:#d6e6ff;
+  --ground-grass:#4c9a58;
+  --ground-dirt:#6b4a33;
+  --ground-filter:none;
+  --firefly:#e8590c;
+  --scroll:0;                         /* 0 to 1, set by js/theme.js */
+  --drift:1;                          /* 0 turns off the parallax drift */
+  --p1:clamp(0,calc(var(--scroll)*2),1);
+  --p2:clamp(0,calc(var(--scroll)*2 - 1),1);
+  --ground:clamp(0,calc((var(--scroll) - .6)*2.5),1);
+  --sky-top:color-mix(in srgb,var(--sky-ground-top) calc(var(--p2)*100%),color-mix(in srgb,var(--sky-air-top) calc(var(--p1)*100%),var(--sky-space-top)));
+  --sky-bottom:color-mix(in srgb,var(--sky-ground-bottom) calc(var(--p2)*100%),color-mix(in srgb,var(--sky-air-bottom) calc(var(--p1)*100%),var(--sky-space-bottom)));
+  --portrait-size:220px;               /* ONE size for the home portrait and the About photo */
+  --radius:0;
+  --space:1rem;
+  --shadow:4px 4px 0 var(--color-ink);
+  --speed:.3s;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --font-main:"Diario de Andy","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
+  --font-code:Consolas,Menlo,"Courier New",monospace;
+}
+@property --scroll{syntax:"<number>";inherits:true;initial-value:0}
+/* Dark mode: manual choice (data-theme="dark") ... */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --color-bg:#1b1530;
+  --color-ink:var(--color-primary);   /* lavender becomes the text color */
+  --color-surface:#2a2145;
+  --color-code-bg:#0d0a1a;
+  --art-filter:invert(1);
+  --sky-ground-top:#141a44;
+  --sky-ground-bottom:#34437f;
+  --ground-grass:#2d6a3a;
+  --ground-dirt:#3b2a1f;
+  --ground-filter:brightness(.6);
+  --firefly:#ffe66d;
+}
+/* ... or the device setting, unless the visitor chose light */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --color-bg:#1b1530;
+    --color-ink:var(--color-primary);
+    --color-surface:#2a2145;
+    --color-code-bg:#0d0a1a;
+    --art-filter:invert(1);
+    --sky-ground-top:#141a44;
+    --sky-ground-bottom:#34437f;
+    --ground-grass:#2d6a3a;
+    --ground-dirt:#3b2a1f;
+    --ground-filter:brightness(.6);
+    --firefly:#ffe66d;
+  }
+}
+/* 1. Font: Diario de Andy (SIL Open Font License). It has no . , : - ' ? ! / @ & glyphs,
+   so the browser draws those from the next font in --font-main. */
+@font-face{
+  font-family:"Diario de Andy";
+  src:url("../assets/fonts/diario-de-andy.otf") format("opentype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+/* 2. Base */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--sky-space-top)}
+body{margin:0;font-family:var(--font-main);font-size:1.25rem;line-height:1.5;letter-spacing:.02em;color:var(--color-ink)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--color-ink);text-decoration:underline;text-underline-offset:3px;transition:background-color .2s var(--ease),color .2s var(--ease)}
+a:hover{background:var(--color-hover);color:var(--color-on-accent)}
+p{max-width:85ch}
+h1{font-size:clamp(2.6rem,8vw,4.5rem);font-weight:400;line-height:1.05;margin:.5rem 0 1rem}
+h2{font-size:2.2rem;font-weight:400;line-height:1.1;margin:0 0 var(--space)}
+h3{font-size:1.6rem;font-weight:400;line-height:1.1;margin:0 0 .5rem}
+mark{background:var(--color-accent);color:var(--color-on-accent);padding:0 .25em}
+strong,th,dt,label,caption{font-weight:400}
+strong{letter-spacing:.08em}
+section{scroll-margin-top:1rem}
+/* 2b. Scroll sky: four fixed layers behind the page (sky, clouds, stars, ground) */
+html::before,html::after,body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
+html::before{z-index:-5;background:linear-gradient(var(--sky-top),var(--sky-bottom))}
+html::after{z-index:-4;top:-720px;bottom:-720px;left:-720px;background:url("../assets/images/pixel-clouds.svg") 0 0/720px 720px;translate:0 calc(var(--scroll)*var(--drift)*-420px);opacity:max(0,calc(1 - max(var(--scroll) - .5,.5 - var(--scroll))*3.2));will-change:transform,opacity;animation:drift-x 120s linear infinite}
+/* Living stars and meteors: the .sky block (aria-hidden, in every page) fades out as you scroll down */
+.sky{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none;opacity:max(0,calc(1 - var(--scroll)*1.7))}
+.stars{position:absolute;top:-720px;left:-720px;right:0;bottom:-720px;background:var(--tile) 0 0/720px 720px;translate:0 calc(var(--scroll)*var(--drift)*-240px);will-change:transform,opacity;animation:drift var(--drift-time) linear infinite,twinkle var(--twinkle-time) ease-in-out var(--twinkle-delay) infinite alternate}
+.s1{--tile:url("../assets/images/pixel-stars.svg");--drift-time:150s;--twinkle-time:3.4s;--twinkle-delay:0s}
+.s3{--tile:url("../assets/images/pixel-sparkles-blue.svg");--drift-time:100s;--twinkle-time:3.1s;--twinkle-delay:-0.8s}
+.s4{--tile:url("../assets/images/pixel-sparkles-indigo.svg");--drift-time:80s;--twinkle-time:5.2s;--twinkle-delay:-2.7s}
+.s5{--tile:url("../assets/images/pixel-sparkles-red.svg");--drift-time:70s;--twinkle-time:2.6s;--twinkle-delay:-1.1s}
+.meteor{position:absolute;width:150px;height:4px;rotate:-35deg;opacity:0;background:linear-gradient(90deg,#fff 0 6px,var(--meteor) 6px,transparent);box-shadow:0 0 10px var(--meteor);will-change:transform,opacity;animation:meteor 11s linear infinite}
+.m1{--meteor:#6bb8ff;top:8%;left:72%;animation-duration:9s;animation-delay:1s}
+.m2{--meteor:#a766ff;top:30%;left:96%;animation-duration:13s;animation-delay:4s}
+.m3{--meteor:#ff9a6b;top:4%;left:48%;animation-duration:17s;animation-delay:8s}
+/* Ground life: swaying grass, fireflies and birds. They fade in when you reach the ground. */
+.ground{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:var(--ground)}
+.ground::before,.ground::after{content:"";position:absolute;left:-20px;right:-20px;bottom:0;height:48px;background:url("../assets/images/pixel-grass.svg") repeat-x left bottom/360px 48px;filter:var(--ground-filter);transform-origin:bottom;animation:sway 4s ease-in-out infinite alternate}
+.ground::after{bottom:6px;opacity:.7;background-position:120px bottom;animation-duration:5.3s;animation-direction:alternate-reverse}
+.firefly{position:absolute;width:6px;height:6px;background:var(--firefly);box-shadow:0 0 8px 3px var(--firefly);animation:float var(--float-time) ease-in-out infinite alternate,blink var(--blink-time) ease-in-out infinite alternate}
+.f1{left:8%;bottom:24%;--float-time:8s;--blink-time:2.4s;animation-delay:-1s}
+.f2{left:22%;bottom:33%;--float-time:11s;--blink-time:3.1s;animation-delay:-4s}
+.f3{left:38%;bottom:20%;--float-time:9s;--blink-time:2.8s;animation-delay:-6s}
+.f4{left:55%;bottom:30%;--float-time:12s;--blink-time:3.6s;animation-delay:-2s}
+.f5{left:71%;bottom:22%;--float-time:7s;--blink-time:2.2s;animation-delay:-5s}
+.f6{left:88%;bottom:34%;--float-time:10s;--blink-time:3.3s;animation-delay:-3s}
+.bird{position:absolute;left:0;width:36px;height:18px;background:url("../assets/images/pixel-bird.svg") 0 0/72px 18px;filter:var(--art-filter);animation:fly 28s linear infinite,flap .5s steps(1,end) infinite}
+.b1{top:36%;animation-delay:1s,0s}
+.b2{top:50%;scale:.75;animation-duration:36s,.6s;animation-delay:11s,0s}
+@keyframes sway{from{transform:skewX(-3deg)}to{transform:skewX(3deg)}}
+@keyframes float{from{translate:0 0}to{translate:34px -46px}}
+@keyframes blink{from{opacity:.15}to{opacity:1}}
+@keyframes fly{from{translate:-10vw 0}to{translate:110vw -10vh}}
+@keyframes flap{0%{background-position:0 0}50%{background-position:-36px 0}}
+@keyframes drift{to{transform:translate(720px,720px)}}
+@keyframes drift-x{to{transform:translateX(720px)}}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+/* A meteor streaks down-left for the first 14% of its cycle, then rests */
+@keyframes meteor{0%{opacity:0;translate:0 0}2%{opacity:1}10%{opacity:1}14%,100%{opacity:0;translate:-65vw 46vw}}
+body::before{z-index:-2;top:auto;height:max(11rem,36vh);background:color-mix(in srgb,var(--ground-grass) 55%,var(--sky-bottom));clip-path:polygon(0 40%,8% 40%,8% 22%,20% 22%,20% 35%,34% 35%,34% 10%,50% 10%,50% 30%,64% 30%,64% 18%,80% 18%,80% 38%,92% 38%,92% 20%,100% 20%,100% 100%,0 100%);opacity:var(--ground);transform:translateY(calc((1 - var(--ground))*70%))}
+body::after{z-index:-2;top:auto;height:max(9rem,28vh);background:linear-gradient(var(--ground-grass) 0 45%,var(--ground-dirt) 45%);clip-path:polygon(0 30%,10% 30%,10% 15%,24% 15%,24% 0,40% 0,40% 20%,56% 20%,56% 8%,72% 8%,72% 25%,88% 25%,88% 12%,100% 12%,100% 100%,0 100%);opacity:var(--ground);transform:translateY(calc((1 - var(--ground))*60%))}
+/* 3. Smooth theme change: colors fade instead of snapping */
+body,header,main,footer,.card,aside,.reflection,table,th,td,pre,input,textarea,mark,.bracket,.avatar,.skip-link{
+  transition:background-color var(--speed) var(--ease),color var(--speed) var(--ease),border-color var(--speed) var(--ease),box-shadow var(--speed) var(--ease),transform var(--speed) var(--ease)}
+/* 4. Skip link and focus (E4) */
+.skip-link{position:absolute;left:var(--space);top:-4rem;padding:.5rem 1rem;background:var(--color-ink);color:var(--color-bg);z-index:10}
+.skip-link:focus{top:var(--space)}
+:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px}
+/* 5. Header and navigation */
+/* Header, main and footer are solid panels, so text keeps its contrast on top of the changing sky */
+header,main,footer{width:min(64rem,calc(100% - 2rem));margin:1.5rem auto;padding:var(--space);background:var(--color-bg);border:2px solid var(--color-ink);box-shadow:var(--shadow)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space) 3rem}
+.logo{font-size:2.6rem;font-weight:400;line-height:1;text-decoration:none}
+.logo:hover{background:var(--color-hover);color:var(--color-on-accent)}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:0;padding:0}
+nav a{display:block;padding:.2rem .5rem;font-size:1.3rem;text-decoration:none}
+nav a:hover{background:var(--color-hover);color:var(--color-on-accent)}
+nav a.active{background:var(--color-accent);color:var(--color-on-accent);box-shadow:inset 0 -3px 0 var(--color-on-accent)}
+/* 6. Layout and components (E3) */
+main{overflow-wrap:break-word;animation:fade-in .5s var(--ease) both}
+@keyframes fade-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section{margin-block:2.5rem}
+footer{margin-bottom:14vh}
+.hero{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.hero-art{width:var(--portrait-size)}
+.bracket{display:inline-block;margin:0;padding:.5rem 1.5rem;font-size:1.4rem;text-transform:uppercase;border:solid var(--color-ink);border-width:0 8px}
+.btn-row{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+.btn,button{display:inline-block;font:inherit;font-size:1.3rem;font-weight:400;color:var(--color-ink);background:var(--color-bg);border:2px solid var(--color-ink);padding:.6rem 1.2rem;box-shadow:var(--shadow);text-decoration:none;cursor:pointer;
+  transition:transform var(--speed) var(--ease),box-shadow var(--speed) var(--ease),background-color var(--speed) var(--ease),color var(--speed) var(--ease),border-color var(--speed) var(--ease)}
+.btn:hover,button:hover{background:var(--color-hover);color:var(--color-on-accent);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--color-ink)}
+.btn:active,button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--color-ink)}
+button{margin-top:var(--space)}
+.theme-toggle{margin:0 0 0 auto;padding:.3rem .8rem;font-size:1.1rem}
+.theme-toggle[aria-pressed="true"]{background:var(--color-accent);color:var(--color-on-accent)}
+.theme-toggle[aria-pressed="true"]:hover{background:var(--color-hover)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem}
+.card{min-width:0;background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius);padding:var(--space);box-shadow:var(--shadow)}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--color-hover)}
+tbody tr:hover td{background:var(--color-hover);color:var(--color-on-accent)}
+tbody tr:hover a{color:var(--color-on-accent)}
+.artifact-meta{font-size:1.05rem;letter-spacing:.06em}
+figure{margin:0 0 var(--space)}
+figcaption{font-size:1.05rem;margin-top:.4rem}
+pre{background:var(--color-code-bg);color:var(--color-code-text);padding:var(--space);overflow-x:auto}
+pre,code{font-family:var(--font-code);font-size:.95rem;letter-spacing:0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--color-surface)}
+caption{font-size:1.3rem;text-align:left;padding:.5rem 0}
+th,td{border:2px solid var(--color-ink);padding:.5rem;text-align:left}
+thead th{background:var(--color-ink);color:var(--color-bg)}
+tbody th{background:var(--color-accent);color:var(--color-on-accent)}
+.reflection{background:var(--color-surface);border:2px solid var(--color-ink);border-left-width:10px;padding:var(--space);box-shadow:var(--shadow)}
+aside{background:var(--color-surface);border:2px solid var(--color-ink);padding:var(--space);margin-block:2.5rem;box-shadow:var(--shadow)}
+/* 7. About page (E8): photo beside text on desktop */
+.profile{display:flex;gap:2rem;align-items:center}
+.avatar{flex:0 0 auto;width:var(--portrait-size);border:2px solid var(--color-ink);box-shadow:var(--shadow)}
+dt{font-size:1.3rem}
+dd{margin:0 0 .5rem}
+/* 8. Contact page (E8) */
+.contact-layout{display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:start}
+label{display:block;font-size:1.3rem;margin-top:var(--space)}
+input,textarea{width:100%;padding:.6rem;font:inherit;color:var(--color-ink);background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius)}
+input:hover,textarea:hover{background:var(--color-hover);color:var(--color-on-accent)}
+input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px;background:var(--color-accent);color:var(--color-on-accent)}
+/* 9. Phone layout (E6, E8): stack in one column */
+@media (max-width:40rem){
+  header{flex-direction:column;align-items:flex-start}
+  .theme-toggle{margin-left:0}
+  .hero{grid-template-columns:1fr}
+  :root{--portrait-size:140px}
+  .profile{flex-direction:column;align-items:flex-start}
+  .contact-layout{grid-template-columns:1fr}
+}
+/* 10. Reduced motion (E5): turns off every transition, animation, transform and smooth scroll */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  :root{--drift:0}
+  body::before,body::after{transform:none}
+  .bird{display:none}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .btn:hover,.btn:active,button:hover,button:active,.card:hover{transform:none}
+}

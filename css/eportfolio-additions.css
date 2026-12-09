@@ -1,0 +1,180 @@
+/* ========================================================================
+   CCCS 101: Introduction to Computing
+   Lesson      : Web E-Portfolio Development, Quality Assurance, and Project Defense
+   Section     : 6. Design Polish: CSS Custom Properties and Visual Consistency
+                 7. Accessibility Audit: Testing Against WCAG 2.2
+                 3. Curating Artifacts: Selection, Preparation, and the Artifact Card
+                 5. Domain Exploration Pages: Applied Fields, Emerging Technology, and Local Needs
+                 4. Writing Reflective Narratives
+                 6. Design Polish: CSS Custom Properties and Visual Consistency
+   File        : css/eportfolio-additions.css
+   Description : Every CSS block from the e-portfolio lesson, in section
+                 order (0, then 13 to 19). Load it after lab4-base.css. In
+                 your own site these rules go at the end of css/style.css.
+   ======================================================================== */
+
+/* 0. Design Tokens: name each color and size once, then reuse it with var() */
+:root {
+    --color-primary: #1e3a8a;
+    --color-primary-hover: #1e40af;
+    --color-dark: #0f172a;
+    --color-text: #1e293b;
+    --color-muted: #475569;
+    --color-subtle: #64748b;
+    --color-border: #e2e8f0;
+    --color-surface: #ffffff;
+    --color-page: #f8fafc;
+    --color-tint: #eff6ff;
+    --color-focus: #93c5fd;
+    --radius: 8px;
+}
+
+/* Token example from the lesson: the logo color now comes from var(--color-primary) */
+.logo a {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* Demo helper (not a lesson block): responsive images, as in section 9 of a finished
+   Lab 4 stylesheet. Without it the flowchart image would overflow its card. */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 13. Skip Link: hidden above the page until a keyboard user presses Tab */
+.skip-link {
+    position: absolute;
+    top: -4rem;
+    left: 1rem;
+    z-index: 10;
+    padding: 0.5rem 1rem;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-radius: var(--radius);
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* 14. Visible Keyboard Focus on every link, button, and scrollable table */
+a:focus-visible,
+button:focus-visible,
+.table-wrap:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+/* 15. Artifact Cards: label line, figure, and caption */
+.artifact-meta,
+.card .artifact-meta {
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+figure {
+    margin-bottom: 1rem;
+}
+
+.card figure img {
+    margin-bottom: 0;
+}
+
+figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+/* 16. Pseudocode and Code Blocks */
+/* A flex item never shrinks below its content by default (min-width: auto).
+   Without this rule, a long line inside <pre> stretches the card past the phone screen. */
+.card {
+    min-width: 0;
+}
+
+pre {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: var(--color-dark);
+    color: #e2e8f0;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+code {
+    font-family: Consolas, "Courier New", monospace;
+}
+
+/* 17. Accessible Data Table */
+/* The wrapper scrolls sideways on narrow screens, so the page itself never does */
+.table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+}
+
+caption {
+    text-align: left;
+    font-weight: 700;
+    color: var(--color-dark);
+    padding-bottom: 0.5rem;
+}
+
+th,
+td {
+    border: 1px solid var(--color-border);
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+thead th {
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+}
+
+/* 18. Reflection Blocks and Side Lists */
+.reflection {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.reflection h3 {
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.reflection p + p {
+    margin-top: 0.75rem;
+}
+
+/* 19. Respect the "reduce motion" setting of the operating system */
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .nav-links a {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
