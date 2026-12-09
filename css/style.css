@@ -82,15 +82,16 @@
 }
 /* 2. Base */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--sky-space-top)}
-body{margin:0;font-family:var(--font-main);font-size:1.25rem;line-height:1.5;letter-spacing:.02em;color:var(--color-ink)}
-img{max-width:100%;height:auto;display:block}
+html{scroll-behavior:smooth;background:var(--sky-space-top);-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;min-height:100vh;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);overflow-x:hidden;font-family:var(--font-main);font-size:1.25rem;line-height:1.5;letter-spacing:.02em;color:var(--color-ink)}
+img,svg,video{max-width:100%}
+img{height:auto;display:block}
 a{color:var(--color-ink);text-decoration:underline;text-underline-offset:3px;transition:background-color .2s var(--ease),color .2s var(--ease)}
 a:hover{background:var(--color-hover);color:var(--color-on-accent)}
-p{max-width:85ch}
+p{max-width:85ch;overflow-wrap:break-word}
 h1{font-size:clamp(2.6rem,8vw,4.5rem);font-weight:400;line-height:1.05;margin:.5rem 0 1rem}
-h2{font-size:2.2rem;font-weight:400;line-height:1.1;margin:0 0 var(--space)}
-h3{font-size:1.6rem;font-weight:400;line-height:1.1;margin:0 0 .5rem}
+h2{font-size:clamp(1.7rem,5vw,2.2rem);font-weight:400;line-height:1.1;margin:0 0 var(--space)}
+h3{font-size:clamp(1.35rem,4vw,1.6rem);font-weight:400;line-height:1.1;margin:0 0 .5rem}
 mark{background:var(--color-accent);color:var(--color-on-accent);padding:0 .25em}
 strong,th,dt,label,caption{font-weight:400}
 strong{letter-spacing:.08em}
@@ -147,7 +148,8 @@ body,header,main,footer,.card,aside,.reflection,table,th,td,pre,input,textarea,m
 /* Header, main and footer are solid panels, so text keeps its contrast on top of the changing sky */
 header,main,footer{width:min(64rem,calc(100% - 2rem));margin:1.5rem auto;padding:var(--space);background:var(--color-bg);border:2px solid var(--color-ink);box-shadow:var(--shadow)}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space) 3rem}
-.logo{font-size:2.6rem;font-weight:400;line-height:1;text-decoration:none}
+.logo{min-width:0;overflow-wrap:anywhere}
+.logo{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:400;line-height:1;text-decoration:none}
 .logo:hover{background:var(--color-hover);color:var(--color-on-accent)}
 nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:0;padding:0}
 nav a{display:block;padding:.2rem .5rem;font-size:1.3rem;text-decoration:none}
@@ -167,10 +169,30 @@ footer{margin-bottom:14vh}
 .btn:hover,button:hover{background:var(--color-hover);color:var(--color-on-accent);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--color-ink)}
 .btn:active,button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--color-ink)}
 button{margin-top:var(--space)}
-.theme-toggle{margin:0 0 0 auto;padding:.3rem .8rem;font-size:1.1rem}
-.theme-toggle[aria-pressed="true"]{background:var(--color-accent);color:var(--color-on-accent)}
-.theme-toggle[aria-pressed="true"]:hover{background:var(--color-hover)}
+/* Sun / moon toggle: icon only. The moon shows in light mode (click = go dark), the sun shows in dark mode (click = go light). */
+.theme-toggle{--toggle-ink:#1a1325;--toggle-yellow:#ffc61a;position:relative;display:inline-grid;place-items:center;flex:0 0 auto;margin:0 0 0 auto;padding:0;width:3rem;height:3rem;border-radius:.5rem;
+  color:var(--toggle-ink);border:2px solid var(--toggle-ink);background:linear-gradient(135deg,#fffaf0,#ffe9b5);box-shadow:3px 3px 0 var(--toggle-ink);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.theme-toggle .icon{grid-area:1/1;width:1.7rem;height:1.7rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease),opacity .3s var(--ease)}
+.theme-toggle .icon-sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+.theme-toggle:hover{background:var(--toggle-yellow);color:var(--toggle-ink);transform:translate(1px,1px);box-shadow:2px 2px 0 var(--toggle-ink)}
+.theme-toggle:hover .icon-moon{transform:rotate(-14deg)}
+.theme-toggle:hover .icon-sun{transform:rotate(45deg)}
+.theme-toggle:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--toggle-ink)}
+.theme-toggle:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
+:root[data-theme="dark"] .theme-toggle{background:var(--toggle-yellow)}
+:root[data-theme="dark"] .theme-toggle:hover{background:#ffd95e}
+:root[data-theme="dark"] .theme-toggle .icon-moon{opacity:0;transform:rotate(90deg) scale(.4)}
+:root[data-theme="dark"] .theme-toggle .icon-sun{opacity:1;transform:none}
+:root[data-theme="dark"] .theme-toggle:hover .icon-sun{transform:rotate(45deg)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .theme-toggle{background:var(--toggle-yellow)}
+  :root:not([data-theme="light"]) .theme-toggle:hover{background:#ffd95e}
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon{opacity:0;transform:rotate(90deg) scale(.4)}
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun{opacity:1;transform:none}
+  :root:not([data-theme="light"]) .theme-toggle:hover .icon-sun{transform:rotate(45deg)}
+}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem}
+.hero>*,.profile>*,.contact-layout>*{min-width:0}
 .card{min-width:0;background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius);padding:var(--space);box-shadow:var(--shadow)}
 .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--color-hover)}
 tbody tr:hover td{background:var(--color-hover);color:var(--color-on-accent)}
@@ -180,7 +202,7 @@ figure{margin:0 0 var(--space)}
 figcaption{font-size:1.05rem;margin-top:.4rem}
 pre{background:var(--color-code-bg);color:var(--color-code-text);padding:var(--space);overflow-x:auto}
 pre,code{font-family:var(--font-code);font-size:.95rem;letter-spacing:0}
-.table-wrap{overflow-x:auto}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 table{border-collapse:collapse;width:100%;background:var(--color-surface)}
 caption{font-size:1.3rem;text-align:left;padding:.5rem 0}
 th,td{border:2px solid var(--color-ink);padding:.5rem;text-align:left}
@@ -196,17 +218,60 @@ dd{margin:0 0 .5rem}
 /* 8. Contact page (E8) */
 .contact-layout{display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:start}
 label{display:block;font-size:1.3rem;margin-top:var(--space)}
-input,textarea{width:100%;padding:.6rem;font:inherit;color:var(--color-ink);background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius)}
+input,textarea{width:100%;max-width:100%;padding:.6rem;font:inherit;color:var(--color-ink);background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius)}
 input:hover,textarea:hover{background:var(--color-hover);color:var(--color-on-accent)}
 input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px;background:var(--color-accent);color:var(--color-on-accent)}
-/* 9. Phone layout (E6, E8): stack in one column */
-@media (max-width:40rem){
-  header{flex-direction:column;align-items:flex-start}
-  .theme-toggle{margin-left:0}
-  .hero{grid-template-columns:1fr}
-  :root{--portrait-size:140px}
-  .profile{flex-direction:column;align-items:flex-start}
+/* 9. Responsive layout: large screens, tablets, phones and very small phones */
+@media (min-width:90rem){
+  header,main,footer{width:min(72rem,calc(100% - 4rem))}
+}
+@media (max-width:56rem){
+  header{gap:var(--space) 1.5rem}
+  nav ul{gap:.25rem .5rem}
+  .hero{gap:1.5rem}
   .contact-layout{grid-template-columns:1fr}
+  section{margin-block:2rem}
+}
+@media (max-width:40rem){
+  body{font-size:1.1rem}
+  header,main,footer{width:calc(100% - 1.5rem);margin-block:.75rem;padding:.75rem}
+  /* logo and toggle share the first row, the menu wraps underneath */
+  header{display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo toggle" "nav nav";align-items:center;gap:.75rem}
+  .logo{grid-area:logo}
+  .theme-toggle{grid-area:toggle;margin:0}
+  nav{grid-area:nav}
+  nav ul{gap:.35rem}
+  nav a{padding:.55rem .7rem;font-size:1.1rem}
+  .bracket{font-size:1.15rem;padding:.4rem 1rem;border-width:0 6px}
+  .hero{grid-template-columns:1fr}
+  .hero-art{margin-inline:auto}
+  :root{--portrait-size:140px;--shadow:3px 3px 0 var(--color-ink)}
+  .profile{flex-direction:column;align-items:flex-start}
+  .btn-row{gap:.75rem;margin-top:1.25rem}
+  .btn,button{font-size:1.1rem;padding:.65rem 1rem}
+  .btn-row .btn{flex:1 1 8rem;text-align:center}
+  .card-grid{gap:1rem}
+  .reflection{border-left-width:6px}
+  th,td{padding:.4rem}
+  footer{margin-bottom:10vh}
+  dt{font-size:1.15rem}
+  label{font-size:1.15rem}
+}
+@media (max-width:23rem){
+  html{font-size:15px}
+  header,main,footer{width:calc(100% - 1rem)}
+  nav a{padding:.5rem .55rem}
+  .btn-row .btn{flex-basis:100%}
+}
+/* Touch screens have no hover: skip the lift so cards do not stay "stuck" after a tap, and keep taps comfortable */
+@media (hover:none){
+  .card:hover{transform:none;box-shadow:var(--shadow)}
+  nav a{min-height:2.75rem;display:flex;align-items:center}
+}
+/* Short landscape phones: do not let the sticky-looking panels eat the screen */
+@media (max-height:30rem) and (orientation:landscape){
+  header,main,footer{margin-block:.5rem}
+  section{margin-block:1.5rem}
 }
 /* 10. Reduced motion (E5): turns off every transition, animation, transform and smooth scroll */
 @media (prefers-reduced-motion:reduce){
@@ -216,4 +281,5 @@ input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px
   .bird{display:none}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .btn:hover,.btn:active,button:hover,button:active,.card:hover{transform:none}
+  .theme-toggle .icon{transform:none!important}
 }

@@ -1,4 +1,4 @@
-/* PART 1: Light/dark toggle. Remembers the choice; with no choice, the device setting is used (see style.css). */
+/* PART 1: Sun/moon light/dark toggle. Remembers the choice; with no choice, the device setting is used (see style.css). */
 (function () {
   var root = document.documentElement;
   var saved = null;
@@ -14,11 +14,17 @@
   document.addEventListener("DOMContentLoaded", function () {
     var btn = document.getElementById("theme-toggle");
     if (!btn) { return; }
-    btn.setAttribute("aria-pressed", String(isDark()));
+    /* Icon-only button: the label names what a click will do. The sun/moon icon itself is switched by CSS. */
+    function label() {
+      var text = isDark() ? "Switch to light mode" : "Switch to dark mode";
+      btn.setAttribute("aria-label", text);
+      btn.setAttribute("title", text);
+    }
+    label();
     btn.addEventListener("click", function () {
       var next = isDark() ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      btn.setAttribute("aria-pressed", String(next === "dark"));
+      label();
       try { localStorage.setItem("theme", next); } catch (e) {}
     });
   });
