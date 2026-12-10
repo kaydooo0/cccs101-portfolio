@@ -30,7 +30,7 @@
   --sky-top:color-mix(in srgb,var(--sky-ground-top) calc(var(--p2)*100%),color-mix(in srgb,var(--sky-air-top) calc(var(--p1)*100%),var(--sky-space-top)));
   --sky-bottom:color-mix(in srgb,var(--sky-ground-bottom) calc(var(--p2)*100%),color-mix(in srgb,var(--sky-air-bottom) calc(var(--p1)*100%),var(--sky-space-bottom)));
   --portrait-size:220px;               /* ONE size for the home portrait and the About photo */
-  --radius:0;
+  --radius:1rem;                       /* big boxes: cards, panels, tables, code blocks. Buttons and fields use .8rem */
   --space:1rem;
   --shadow:4px 4px 0 var(--color-ink);
   --speed:.3s;
@@ -92,10 +92,42 @@ p{max-width:85ch;overflow-wrap:break-word}
 h1{font-size:clamp(2.6rem,8vw,4.5rem);font-weight:400;line-height:1.05;margin:.5rem 0 1rem}
 h2{font-size:clamp(1.7rem,5vw,2.2rem);font-weight:400;line-height:1.1;margin:0 0 var(--space)}
 h3{font-size:clamp(1.35rem,4vw,1.6rem);font-weight:400;line-height:1.1;margin:0 0 .5rem}
-mark{background:var(--color-accent);color:var(--color-on-accent);padding:0 .25em}
+mark{background:var(--color-accent);color:var(--color-on-accent);padding:0 .25em;border-radius:.35em}
 strong,th,dt,label,caption{font-weight:400}
 strong{letter-spacing:.08em}
 section{scroll-margin-top:1rem}
+/* 2a. Custom cursor. Light mode: Gojo head for the normal pointer, pointing hand over anything clickable.
+   Dark mode: Geto head for the normal pointer, nunchucks over anything clickable (rules further down).
+   Each rule has a plain url() fallback first, then an image-set() with a sharper 2x version for HD screens.
+   The numbers after the images are the "hotspot" (the point that actually clicks, in CSS px). Text fields keep the browser's I-beam. */
+html{
+  cursor:url("../assets/cursors/cursor-default.png") 3 0,auto;
+  cursor:image-set(url("../assets/cursors/cursor-default.png") 1x,url("../assets/cursors/cursor-default@2x.png") 2x) 3 0,auto;
+}
+a,button,summary,select,[role="button"],input[type="submit"],input[type="button"],input[type="checkbox"],input[type="radio"]{
+  cursor:url("../assets/cursors/cursor-pointer.png") 3 0,pointer;
+  cursor:image-set(url("../assets/cursors/cursor-pointer.png") 1x,url("../assets/cursors/cursor-pointer@2x.png") 2x) 3 0,pointer;
+}
+/* Dark mode, chosen with the toggle (data-theme="dark") ... */
+:root[data-theme="dark"]{
+  cursor:url("../assets/cursors/cursor-dark-default.png") 16 0,auto;
+  cursor:image-set(url("../assets/cursors/cursor-dark-default.png") 1x,url("../assets/cursors/cursor-dark-default@2x.png") 2x) 16 0,auto;
+}
+:root[data-theme="dark"] :is(a,button,summary,select,[role="button"],input[type="submit"],input[type="button"],input[type="checkbox"],input[type="radio"]){
+  cursor:url("../assets/cursors/cursor-dark-pointer.png") 2 0,pointer;
+  cursor:image-set(url("../assets/cursors/cursor-dark-pointer.png") 1x,url("../assets/cursors/cursor-dark-pointer@2x.png") 2x) 2 0,pointer;
+}
+/* ... or the device setting, unless the visitor chose light (same rule as the dark colors above) */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    cursor:url("../assets/cursors/cursor-dark-default.png") 16 0,auto;
+    cursor:image-set(url("../assets/cursors/cursor-dark-default.png") 1x,url("../assets/cursors/cursor-dark-default@2x.png") 2x) 16 0,auto;
+  }
+  :root:not([data-theme="light"]) :is(a,button,summary,select,[role="button"],input[type="submit"],input[type="button"],input[type="checkbox"],input[type="radio"]){
+    cursor:url("../assets/cursors/cursor-dark-pointer.png") 2 0,pointer;
+    cursor:image-set(url("../assets/cursors/cursor-dark-pointer.png") 1x,url("../assets/cursors/cursor-dark-pointer@2x.png") 2x) 2 0,pointer;
+  }
+}
 /* 2b. Scroll sky: four fixed layers behind the page (sky, clouds, stars, ground) */
 html::before,html::after,body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
 html::before{z-index:-5;background:linear-gradient(var(--sky-top),var(--sky-bottom))}
@@ -141,20 +173,31 @@ body::after{z-index:-2;top:auto;height:max(9rem,28vh);background:linear-gradient
 body,header,main,footer,.card,aside,.reflection,table,th,td,pre,input,textarea,mark,.bracket,.avatar,.skip-link{
   transition:background-color var(--speed) var(--ease),color var(--speed) var(--ease),border-color var(--speed) var(--ease),box-shadow var(--speed) var(--ease),transform var(--speed) var(--ease)}
 /* 4. Skip link and focus (E4) */
-.skip-link{position:absolute;left:var(--space);top:-4rem;padding:.5rem 1rem;background:var(--color-ink);color:var(--color-bg);z-index:10}
+.skip-link{border-radius:.8rem;position:absolute;left:var(--space);top:-4rem;padding:.5rem 1rem;background:var(--color-ink);color:var(--color-bg);z-index:10}
 .skip-link:focus{top:var(--space)}
 :focus-visible{outline:3px solid var(--color-ink);outline-offset:3px}
 /* 5. Header and navigation */
 /* Header, main and footer are solid panels, so text keeps its contrast on top of the changing sky */
-header,main,footer{width:min(64rem,calc(100% - 2rem));margin:1.5rem auto;padding:var(--space);background:var(--color-bg);border:2px solid var(--color-ink);box-shadow:var(--shadow)}
+header,main,footer{width:min(64rem,calc(100% - 2rem));margin:1.5rem auto;padding:var(--space);background:var(--color-bg);border:2px solid var(--color-ink);border-radius:var(--radius);box-shadow:var(--shadow)}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space) 3rem}
 .logo{min-width:0;overflow-wrap:anywhere}
 .logo{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:400;line-height:1;text-decoration:none}
 .logo:hover{background:var(--color-hover);color:var(--color-on-accent)}
-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:0;padding:0}
-nav a{display:block;padding:.2rem .5rem;font-size:1.3rem;text-decoration:none}
-nav a:hover{background:var(--color-hover);color:var(--color-on-accent)}
-nav a.active{background:var(--color-accent);color:var(--color-on-accent);box-shadow:inset 0 -3px 0 var(--color-on-accent)}
+/* Buttons (nav links, .btn links, form buttons): rounded "keycaps" with a solid edge underneath. Hover lifts them, a press pushes them down into the page,
+   and letting go springs them back up (the overshoot curve). The current page stays pressed in. */
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin:0;padding:0}
+nav a,.btn,button{--lift:5px;text-decoration:none;
+  background:var(--color-surface);color:var(--color-ink);border:2px solid var(--color-ink);border-radius:.8rem;
+  box-shadow:0 var(--lift) 0 var(--color-ink),inset 0 2px 0 color-mix(in srgb,white 35%,transparent);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;
+  transition:transform .4s cubic-bezier(.34,1.7,.64,1),box-shadow .4s cubic-bezier(.34,1.7,.64,1),background-color .2s var(--ease),color .2s var(--ease)}
+@media (hover:hover){
+  nav a:hover,.btn:hover,button:hover{background:var(--color-hover);color:var(--color-on-accent);transform:translateY(-2px);box-shadow:0 calc(var(--lift) + 2px) 0 var(--color-ink),inset 0 2px 0 color-mix(in srgb,white 35%,transparent)}
+}
+nav a:active,.btn:active,button:active{background:var(--color-hover);color:var(--color-on-accent);transform:translateY(var(--lift));box-shadow:0 0 0 var(--color-ink),inset 0 3px 6px rgba(0,0,0,.3);transition-duration:.06s,.06s,.2s,.2s}
+nav a.active{background:var(--color-accent);color:var(--color-on-accent);transform:translateY(3px);box-shadow:0 2px 0 var(--color-ink),inset 0 3px 5px rgba(0,0,0,.2)}
+nav a.active:active{transform:translateY(var(--lift));box-shadow:0 0 0 var(--color-ink),inset 0 3px 6px rgba(0,0,0,.3)}
+nav a{display:block;padding:.4rem 1.1rem;font-size:1.3rem}
 /* 6. Layout and components (E3) */
 main{overflow-wrap:break-word;animation:fade-in .5s var(--ease) both}
 @keyframes fade-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -164,13 +207,10 @@ footer{margin-bottom:14vh}
 .hero-art{width:var(--portrait-size)}
 .bracket{display:inline-block;margin:0;padding:.5rem 1.5rem;font-size:1.4rem;text-transform:uppercase;border:solid var(--color-ink);border-width:0 8px}
 .btn-row{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
-.btn,button{display:inline-block;font:inherit;font-size:1.3rem;font-weight:400;color:var(--color-ink);background:var(--color-bg);border:2px solid var(--color-ink);padding:.6rem 1.2rem;box-shadow:var(--shadow);text-decoration:none;cursor:pointer;
-  transition:transform var(--speed) var(--ease),box-shadow var(--speed) var(--ease),background-color var(--speed) var(--ease),color var(--speed) var(--ease),border-color var(--speed) var(--ease)}
-.btn:hover,button:hover{background:var(--color-hover);color:var(--color-on-accent);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--color-ink)}
-.btn:active,button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--color-ink)}
+.btn,button{display:inline-block;font:inherit;font-size:1.3rem;font-weight:400;padding:.6rem 1.2rem}
 button{margin-top:var(--space)}
 /* Sun / moon toggle: icon only. The moon shows in light mode (click = go dark), the sun shows in dark mode (click = go light). */
-.theme-toggle{--toggle-ink:#1a1325;--toggle-yellow:#ffc61a;position:relative;display:inline-grid;place-items:center;flex:0 0 auto;margin:0 0 0 auto;padding:0;width:3rem;height:3rem;border-radius:.5rem;
+.theme-toggle{--toggle-ink:#1a1325;--toggle-yellow:#ffc61a;position:relative;display:inline-grid;place-items:center;flex:0 0 auto;margin:0 0 0 auto;padding:0;width:3rem;height:3rem;border-radius:.8rem;
   color:var(--toggle-ink);border:2px solid var(--toggle-ink);background:linear-gradient(135deg,#fffaf0,#ffe9b5);box-shadow:3px 3px 0 var(--toggle-ink);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .theme-toggle .icon{grid-area:1/1;width:1.7rem;height:1.7rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease),opacity .3s var(--ease)}
 .theme-toggle .icon-sun{opacity:0;transform:rotate(-90deg) scale(.4)}
@@ -199,26 +239,34 @@ tbody tr:hover td{background:var(--color-hover);color:var(--color-on-accent)}
 tbody tr:hover a{color:var(--color-on-accent)}
 .artifact-meta{font-size:1.05rem;letter-spacing:.06em}
 figure{margin:0 0 var(--space)}
+figure img,.avatar{border-radius:var(--radius)}
 figcaption{font-size:1.05rem;margin-top:.4rem}
-pre{background:var(--color-code-bg);color:var(--color-code-text);padding:var(--space);overflow-x:auto}
+pre{background:var(--color-code-bg);color:var(--color-code-text);padding:var(--space);overflow-x:auto;border-radius:var(--radius)}
 pre,code{font-family:var(--font-code);font-size:.95rem;letter-spacing:0}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-table{border-collapse:collapse;width:100%;background:var(--color-surface)}
+table{border-collapse:separate;border-spacing:0;width:100%;background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius);overflow:hidden}
 caption{font-size:1.3rem;text-align:left;padding:.5rem 0}
-th,td{border:2px solid var(--color-ink);padding:.5rem;text-align:left}
+th,td{border:0;border-right:2px solid var(--color-ink);border-bottom:2px solid var(--color-ink);padding:.5rem;text-align:left}
+th:last-child,td:last-child{border-right:0}
+tbody tr:last-child>*{border-bottom:0}
 thead th{background:var(--color-ink);color:var(--color-bg)}
 tbody th{background:var(--color-accent);color:var(--color-on-accent)}
-.reflection{background:var(--color-surface);border:2px solid var(--color-ink);border-left-width:10px;padding:var(--space);box-shadow:var(--shadow)}
-aside{background:var(--color-surface);border:2px solid var(--color-ink);padding:var(--space);margin-block:2.5rem;box-shadow:var(--shadow)}
+.reflection{background:var(--color-surface);border:2px solid var(--color-ink);border-left-width:10px;border-radius:var(--radius);padding:var(--space);box-shadow:var(--shadow)}
+aside{background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius);padding:var(--space);margin-block:2.5rem;box-shadow:var(--shadow)}
 /* 7. About page (E8): photo beside text on desktop */
 .profile{display:flex;gap:2rem;align-items:center}
 .avatar{flex:0 0 auto;width:var(--portrait-size);border:2px solid var(--color-ink);box-shadow:var(--shadow)}
 dt{font-size:1.3rem}
 dd{margin:0 0 .5rem}
+/* Playlist cards: the same .card box as the home page, with a Spotify player inside each.
+   Side by side when there is room (each card needs about 20rem for the player), stacked on tablets and phones. */
+.playlist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.5rem}
+@media (max-width:40rem){.playlist-grid{gap:1rem}}
+.playlist iframe{display:block;width:100%;margin-top:var(--space);border:0}
 /* 8. Contact page (E8) */
 .contact-layout{display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:start}
 label{display:block;font-size:1.3rem;margin-top:var(--space)}
-input,textarea{width:100%;max-width:100%;padding:.6rem;font:inherit;color:var(--color-ink);background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius)}
+input,textarea{width:100%;max-width:100%;padding:.6rem;font:inherit;color:var(--color-ink);background:var(--color-surface);border:2px solid var(--color-ink);border-radius:.8rem}
 input:hover,textarea:hover{background:var(--color-hover);color:var(--color-on-accent)}
 input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px;background:var(--color-accent);color:var(--color-on-accent)}
 /* 9. Responsive layout: large screens, tablets, phones and very small phones */
@@ -227,7 +275,7 @@ input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px
 }
 @media (max-width:56rem){
   header{gap:var(--space) 1.5rem}
-  nav ul{gap:.25rem .5rem}
+  nav ul{gap:.7rem .6rem}
   .hero{gap:1.5rem}
   .contact-layout{grid-template-columns:1fr}
   section{margin-block:2rem}
@@ -240,8 +288,8 @@ input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px
   .logo{grid-area:logo}
   .theme-toggle{grid-area:toggle;margin:0}
   nav{grid-area:nav}
-  nav ul{gap:.35rem}
-  nav a{padding:.55rem .7rem;font-size:1.1rem}
+  nav ul{gap:.7rem .5rem}
+  nav a{--lift:4px;padding:.5rem .8rem;font-size:1.1rem}
   .bracket{font-size:1.15rem;padding:.4rem 1rem;border-width:0 6px}
   .hero{grid-template-columns:1fr}
   .hero-art{margin-inline:auto}
@@ -260,7 +308,7 @@ input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px
 @media (max-width:23rem){
   html{font-size:15px}
   header,main,footer{width:calc(100% - 1rem)}
-  nav a{padding:.5rem .55rem}
+  nav a{padding:.45rem .6rem}
   .btn-row .btn{flex-basis:100%}
 }
 /* Touch screens have no hover: skip the lift so cards do not stay "stuck" after a tap, and keep taps comfortable */
@@ -281,5 +329,6 @@ input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px
   .bird{display:none}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .btn:hover,.btn:active,button:hover,button:active,.card:hover{transform:none}
+  nav a:hover,nav a:active,nav a.active,nav a.active:active{transform:none}
   .theme-toggle .icon{transform:none!important}
 }
