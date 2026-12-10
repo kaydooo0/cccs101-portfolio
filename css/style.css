@@ -243,13 +243,18 @@ figure img,.avatar{border-radius:var(--radius)}
 figcaption{font-size:1.05rem;margin-top:.4rem}
 pre{background:var(--color-code-bg);color:var(--color-code-text);padding:var(--space);overflow-x:auto;border-radius:var(--radius)}
 pre,code{font-family:var(--font-code);font-size:.95rem;letter-spacing:0}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-table{border-collapse:separate;border-spacing:0;width:100%;background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius);overflow:hidden}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;padding:0 4px 4px 0}  /* the padding leaves room for the table's shadow */
+table{border-collapse:separate;border-spacing:0;width:100%;background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius);box-shadow:var(--shadow)}
 caption{font-size:1.3rem;text-align:left;padding:.5rem 0}
-th,td{border:0;border-right:2px solid var(--color-ink);border-bottom:2px solid var(--color-ink);padding:.5rem;text-align:left}
+th,td{border:0;border-right:2px solid var(--color-ink);border-bottom:2px solid var(--color-ink);padding:.7rem 1rem;text-align:left}
 th:last-child,td:last-child{border-right:0}
 tbody tr:last-child>*{border-bottom:0}
-thead th{background:var(--color-ink);color:var(--color-bg)}
+/* Round the four corner cells themselves, so their colors follow the table's rounded outline (inner radius = outer radius minus the 2px border) */
+thead tr:first-child>:first-child{border-top-left-radius:calc(var(--radius) - 2px)}
+thead tr:first-child>:last-child{border-top-right-radius:calc(var(--radius) - 2px)}
+tbody tr:last-child>:first-child{border-bottom-left-radius:calc(var(--radius) - 2px)}
+tbody tr:last-child>:last-child{border-bottom-right-radius:calc(var(--radius) - 2px)}
+thead th{background:var(--color-hover);color:var(--color-on-accent)}  /* pink header: a different color from the outline, so the rounded border stays visible all the way around */
 tbody th{background:var(--color-accent);color:var(--color-on-accent)}
 .reflection{background:var(--color-surface);border:2px solid var(--color-ink);border-left-width:10px;border-radius:var(--radius);padding:var(--space);box-shadow:var(--shadow)}
 aside{background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius);padding:var(--space);margin-block:2.5rem;box-shadow:var(--shadow)}
