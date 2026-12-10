@@ -183,21 +183,36 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space) 3rem}
 .logo{min-width:0;overflow-wrap:anywhere}
 .logo{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:400;line-height:1;text-decoration:none}
 .logo:hover{background:var(--color-hover);color:var(--color-on-accent)}
+<<<<<<< HEAD
 /* Buttons (nav links, .btn links, form buttons): rounded "keycaps" with a solid edge underneath. Hover lifts them, a press pushes them down into the page,
    and letting go springs them back up (the overshoot curve). The current page stays pressed in. */
 nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin:0;padding:0}
 nav a,.btn,button{--lift:5px;text-decoration:none;
+=======
+/* Nav buttons: rounded "keycaps" with a solid edge underneath. Hover lifts them, a press pushes them down into the page,
+   and letting go springs them back up (the overshoot curve). The current page stays pressed in. */
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin:0;padding:0}
+nav a{--lift:5px;display:block;padding:.4rem 1.1rem;font-size:1.3rem;text-decoration:none;
+>>>>>>> 3ff8be62819132c640bbddfed58dcf6f803f757f
   background:var(--color-surface);color:var(--color-ink);border:2px solid var(--color-ink);border-radius:.8rem;
   box-shadow:0 var(--lift) 0 var(--color-ink),inset 0 2px 0 color-mix(in srgb,white 35%,transparent);
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;
   transition:transform .4s cubic-bezier(.34,1.7,.64,1),box-shadow .4s cubic-bezier(.34,1.7,.64,1),background-color .2s var(--ease),color .2s var(--ease)}
 @media (hover:hover){
+<<<<<<< HEAD
   nav a:hover,.btn:hover,button:hover{background:var(--color-hover);color:var(--color-on-accent);transform:translateY(-2px);box-shadow:0 calc(var(--lift) + 2px) 0 var(--color-ink),inset 0 2px 0 color-mix(in srgb,white 35%,transparent)}
 }
 nav a:active,.btn:active,button:active{background:var(--color-hover);color:var(--color-on-accent);transform:translateY(var(--lift));box-shadow:0 0 0 var(--color-ink),inset 0 3px 6px rgba(0,0,0,.3);transition-duration:.06s,.06s,.2s,.2s}
 nav a.active{background:var(--color-accent);color:var(--color-on-accent);transform:translateY(3px);box-shadow:0 2px 0 var(--color-ink),inset 0 3px 5px rgba(0,0,0,.2)}
 nav a.active:active{transform:translateY(var(--lift));box-shadow:0 0 0 var(--color-ink),inset 0 3px 6px rgba(0,0,0,.3)}
 nav a{display:block;padding:.4rem 1.1rem;font-size:1.3rem}
+=======
+  nav a:hover{background:var(--color-hover);color:var(--color-on-accent);transform:translateY(-2px);box-shadow:0 calc(var(--lift) + 2px) 0 var(--color-ink),inset 0 2px 0 color-mix(in srgb,white 35%,transparent)}
+}
+nav a:active{background:var(--color-hover);color:var(--color-on-accent);transform:translateY(var(--lift));box-shadow:0 0 0 var(--color-ink),inset 0 3px 6px rgba(0,0,0,.3);transition-duration:.06s,.06s,.2s,.2s}
+nav a.active{background:var(--color-accent);color:var(--color-on-accent);transform:translateY(3px);box-shadow:0 2px 0 var(--color-ink),inset 0 3px 5px rgba(0,0,0,.2)}
+nav a.active:active{transform:translateY(var(--lift));box-shadow:0 0 0 var(--color-ink),inset 0 3px 6px rgba(0,0,0,.3)}
+>>>>>>> 3ff8be62819132c640bbddfed58dcf6f803f757f
 /* 6. Layout and components (E3) */
 main{overflow-wrap:break-word;animation:fade-in .5s var(--ease) both}
 @keyframes fade-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -207,7 +222,14 @@ footer{margin-bottom:14vh}
 .hero-art{width:var(--portrait-size)}
 .bracket{display:inline-block;margin:0;padding:.5rem 1.5rem;font-size:1.4rem;text-transform:uppercase;border:solid var(--color-ink);border-width:0 8px}
 .btn-row{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+<<<<<<< HEAD
 .btn,button{display:inline-block;font:inherit;font-size:1.3rem;font-weight:400;padding:.6rem 1.2rem}
+=======
+.btn,button{display:inline-block;font:inherit;font-size:1.3rem;font-weight:400;color:var(--color-ink);background:var(--color-bg);border:2px solid var(--color-ink);padding:.6rem 1.2rem;box-shadow:var(--shadow);text-decoration:none;
+  transition:transform var(--speed) var(--ease),box-shadow var(--speed) var(--ease),background-color var(--speed) var(--ease),color var(--speed) var(--ease),border-color var(--speed) var(--ease)}
+.btn:hover,button:hover{background:var(--color-hover);color:var(--color-on-accent);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--color-ink)}
+.btn:active,button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--color-ink)}
+>>>>>>> 3ff8be62819132c640bbddfed58dcf6f803f757f
 button{margin-top:var(--space)}
 /* Sun / moon toggle: icon only. The moon shows in light mode (click = go dark), the sun shows in dark mode (click = go light). */
 .theme-toggle{--toggle-ink:#1a1325;--toggle-yellow:#ffc61a;position:relative;display:inline-grid;place-items:center;flex:0 0 auto;margin:0 0 0 auto;padding:0;width:3rem;height:3rem;border-radius:.8rem;
