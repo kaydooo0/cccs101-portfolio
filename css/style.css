@@ -350,3 +350,9 @@ input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px
   nav a:hover,nav a:active,nav a.active,nav a.active:active{transform:none}
   .theme-toggle .icon{transform:none!important}
 }
+
+/* Projects page: tall flowchart scrolls inside its card; evidence links under each artifact */
+.scroll-figure{max-height:30rem;overflow:auto;border:2px solid var(--color-ink);border-radius:var(--radius);background:#fff;-webkit-overflow-scrolling:touch}
+.scroll-figure img{width:100%;height:auto;border-radius:0}
+.scroll-figure:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px}
+.evidence-links{margin-top:.75rem;overflow-wrap:anywhere}

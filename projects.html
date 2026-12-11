@@ -27,32 +27,66 @@
 </header>
 <main id="main-content">
 <h1>Projects</h1>
-<p>[REPLACE: one sentence on how you chose these artifacts]</p>
+<p>I picked these six artifacts because together they show how I think as a computing student: planning logic on paper with pseudocode and flowcharts, building command-line programs that store and process data, and protecting passwords and logins.</p>
 <section id="computational-thinking">
 <h2>Computational Thinking</h2>
 <div class="card-grid">
 <article class="card">
-<h3>[REPLACE: Artifact 1 title]</h3>
-<p class="artifact-meta">[REPLACE: source activity] | [REPLACE: type of work] | Skills: [REPLACE: skills shown]</p>
+<h3>Water Tariff Billing Flowchart</h3>
+<p class="artifact-meta">Computational Thinking Portfolio, Problem Set 1 | Flowchart, pseudocode and trace tables | Skills: decomposition, selection with IF and ELSE IF, tiered calculations, tracing</p>
 <figure>
-<img src="assets/images/flowchart-placeholder.svg" alt="[REPLACE: describe the logic of your flowchart]" width="1000" height="600">
-<figcaption>[REPLACE: what the flowchart shows]</figcaption>
+<div class="scroll-figure" tabindex="0" role="region" aria-label="Water tariff flowchart (scrolls vertically)">
+<img src="assets/images/water-tariff-flowchart.webp" alt="Top-to-bottom flowchart of a water bill. After reading the consumption in cubic meters and the senior citizen status, three nested decisions (at most 10, at most 20, at most 35 cubic meters) pick the tier formula for the volumetric charge. The subtotal is the base fee plus that charge, a senior check sets the 5 percent discount, and the final bill adds the 35 peso surcharge before the summary is displayed." width="904" height="3331">
+</div>
+<figcaption>The three tier checks decide the volumetric charge, then the senior discount and surcharge give the final bill. <a href="assets/images/water-tariff-flowchart.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full flowchart (opens in a new tab)">Open the full flowchart</a></figcaption>
 </figure>
-<p><strong>What I did:</strong> [REPLACE: one or two sentences on what you made]</p>
-<p><strong>What I learned:</strong> [REPLACE: a specific insight, not a generic one]</p>
+<p><strong>What I did:</strong> I broke a municipal water bill into five sub-problems: inputs, tiered volume charge, subtotal, senior discount and surcharge. Then I wrote the pseudocode, drew the flowchart, and checked it with trace tables for 8, 28 and 42 cubic meters.</p>
+<p><strong>What I learned:</strong> In a tiered rate every higher branch has to carry the cost of the brackets below it, like 10 at 18.50 and then 15 at 24.00, and charge the new rate only on the excess. Tracing a test case step by step made me check that arithmetic instead of trusting it.</p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/computational-thinking-portfolio.pdf" target="_blank" rel="noopener noreferrer" aria-label="Full portfolio PDF (opens in a new tab)">Full portfolio PDF</a></p>
 </article>
 <article class="card">
-<h3>[REPLACE: Artifact 2 title]</h3>
-<p class="artifact-meta">[REPLACE: source activity] | [REPLACE: type of work] | Skills: [REPLACE: skills shown]</p>
-<pre><code># [REPLACE: your own algorithm]. Write &lt; &gt; &amp; as entities.
-START
-  INPUT value
-  IF value &gt; 0 THEN
-    PRINT "positive"
-  END IF
+<h3>Flood Alert and Siren Escalation</h3>
+<p class="artifact-meta">Computational Thinking Portfolio, Problem Set 3 | Pseudocode | Skills: loops, accumulators, nested conditions, counters</p>
+<pre><code>BEGIN
+  T = 1
+  total = 0
+  peak = 0
+  critical_hours = 0
+  previous_H = 0
+  WHILE T &lt;= 12
+    INPUT H
+    total = total + H
+    IF H &gt; peak THEN
+      peak = H
+    END IF
+    IF H &lt; 3.0 THEN
+      status = "STATUS: NORMAL (GREEN LIGHT)"
+    ELSEIF 3.0 &lt;= H &lt; 5.0 THEN
+      status = "STATUS: ALERT (YELLOW LIGHT)"
+      rise_rate = H - previous_H
+      LOG rise_rate
+    ELSEIF 5.0 &lt;= H &lt; 7.0 THEN
+      status = "STATUS: PRE-EVACUATION (ORANGE LIGHT)"
+      SOUND pulsed_warning_siren
+    ELSEIF H &gt;= 7.0 THEN
+      status = "STATUS: CRITICAL EVACUATION (RED LIGHT)"
+      SOUND continuous_siren
+      SEND SMS emergency_broadcast
+      critical_hours = critical_hours + 1
+    END IF
+    PRINT status
+    previous_H = H
+    T = T + 1
+  END WHILE
+  average = total / 12
+  PRINT "===WATER LEVEL STATUS SUMMARY==="
+  PRINT "Peak Water Level:", peak
+  PRINT "Average Water Level:", average
+  PRINT "Critical Status Hours:", critical_hours
 END</code></pre>
-<p><strong>What I did:</strong> [REPLACE: one or two sentences on what you made]</p>
-<p><strong>What I learned:</strong> [REPLACE: a specific insight, not a generic one]</p>
+<p><strong>What I did:</strong> I wrote a 12-hour monitoring loop for a river sensor. It keeps a running total and the peak level, picks one of four warning levels each hour, and ends with a summary of the peak, the average and the hours spent in critical status.</p>
+<p><strong>What I learned:</strong> A loop only works if the state it carries is updated on every pass. <code>previous_H = H</code> and <code>T = T + 1</code> sit at the very end so the next hour's rise rate starts from the right reading.</p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/computational-thinking-portfolio.pdf" target="_blank" rel="noopener noreferrer" aria-label="Full portfolio PDF (opens in a new tab)">Full portfolio PDF</a></p>
 </article>
 </div>
 </section>
@@ -60,24 +94,26 @@ END</code></pre>
 <h2>Systems and Command Line</h2>
 <div class="card-grid">
 <article class="card">
-<h3>[REPLACE: Artifact 3 title]</h3>
-<p class="artifact-meta">[REPLACE: source activity] | [REPLACE: type of work] | Skills: [REPLACE: skills shown]</p>
+<h3>MCU Chronological Watchlist</h3>
+<p class="artifact-meta">Python command-line project | Command-line program | Skills: Python standard library, system information, saving data to JSON</p>
 <figure>
-<img src="assets/images/systems-placeholder.svg" alt="[REPLACE: describe the content of your hardware, data, or CLI evidence]" width="1000" height="600">
-<figcaption>[REPLACE: what the image shows]</figcaption>
+<img src="assets/images/mcu-watchlist-cli.webp" alt="Dark terminal window showing the Marvel Cinematic Universe Chronological Watchlist banner, a System Information block (Windows 11, AMD64 processor, AMD64 architecture, Python 3.14.7) and a five-option menu: view watchlist, mark watched or unwatched, search, view progress, exit." width="796" height="492">
+<figcaption>The start screen reads the operating system, processor, architecture and Python version from the computer it runs on.</figcaption>
 </figure>
-<p><strong>What I did:</strong> [REPLACE: one or two sentences on what you made]</p>
-<p><strong>What I learned:</strong> [REPLACE: a specific insight, not a generic one]</p>
+<p><strong>What I did:</strong> I built a menu-driven program that lists the MCU titles in watch order, lets me mark them watched, searches by title and shows my progress. Progress is saved to a JSON file beside the script.</p>
+<p><strong>What I learned:</strong> Python's <code>platform</code> module lets a program ask the system about itself, so the hardware details on screen are read live instead of typed in. Saving progress to a file also showed me that a program only remembers things between runs if it writes them down.</p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/mcu-watchlist/mcu_watchlist.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="evidence/mcu-watchlist/README.txt" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a></p>
 </article>
 <article class="card">
-<h3>[REPLACE: Artifact 4 title]</h3>
-<p class="artifact-meta">[REPLACE: source activity] | [REPLACE: type of work] | Skills: [REPLACE: skills shown]</p>
+<h3>Campus Lost and Found Manager</h3>
+<p class="artifact-meta">Final Project, Fundamentals of Programming | Command-line application | Skills: functions, CSV files, input validation, activity logging</p>
 <figure>
-<ul><li>[REPLACE: item 1]</li><li>[REPLACE: item 2]</li><li>[REPLACE: item 3]</li></ul>
-<figcaption>[REPLACE: caption]</figcaption>
+<img src="assets/images/lost-and-found-menu.webp" alt="Dark terminal window showing a large pixel-style banner reading Kaydo's Lost and Found above a menu: add an item, show all items, search by name, update an item's status, delete an item, show summary, and exit." width="1452" height="577">
+<figcaption>The main menu of the program, with one option for each feature.</figcaption>
 </figure>
-<p><strong>What I did:</strong> [REPLACE: one or two sentences on what you made]</p>
-<p><strong>What I learned:</strong> [REPLACE: a specific insight, not a generic one]</p>
+<p><strong>What I did:</strong> I made a program that records lost and found items on campus, then lets the user show, search, update, delete and summarize them. Items are saved in <code>lost.csv</code> and <code>found.csv</code>, and every action is written to an activity log.</p>
+<p><strong>What I learned:</strong> User input has to be checked before it is used. Small helper functions such as <code>get_whole_number()</code> and <code>get_date()</code> keep asking until the answer is valid, so a typo never crashes the menu. Splitting the data into two files also meant a lost item must move to <code>found.csv</code> once it is claimed.</p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/lost-and-found/main.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="evidence/lost-and-found/README.md" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a> | <a href="evidence/lost-and-found/dev_log.md" target="_blank" rel="noopener noreferrer" aria-label="Dev log (opens in a new tab)">Dev log</a> | <a href="https://youtu.be/H4c9ruli8is" target="_blank" rel="noopener noreferrer" aria-label="Demo video (opens in a new tab)">Demo video</a></p>
 </article>
 </div>
 </section>
@@ -85,24 +121,26 @@ END</code></pre>
 <h2>Networking and Security</h2>
 <div class="card-grid">
 <article class="card">
-<h3>[REPLACE: Artifact 5 title]</h3>
-<p class="artifact-meta">[REPLACE: source activity] | [REPLACE: type of work] | Skills: [REPLACE: skills shown]</p>
+<h3>Secure Login System</h3>
+<p class="artifact-meta">Python command-line project | Command-line application with unit tests | Skills: password hashing, salting, CSV storage, account lockout, testing</p>
 <figure>
-<img src="assets/images/network-placeholder.svg" alt="[REPLACE: describe your network or security diagram]" width="1000" height="600">
-<figcaption>[REPLACE: what the diagram shows]</figcaption>
+<img src="assets/images/secure-login-menu.webp" alt="Dark terminal window showing the Secure Login System menu with four options: register, login, change password and quit." width="461" height="201">
+<figcaption>The menu of the login system. Users are stored in <code>users.csv</code> as salted hashes, never as plain passwords.</figcaption>
 </figure>
-<p><strong>What I did:</strong> [REPLACE: one or two sentences on what you made]</p>
-<p><strong>What I learned:</strong> [REPLACE: a specific insight, not a generic one]</p>
+<p><strong>What I did:</strong> I wrote a login system that registers users, logs them in and changes passwords. Each password is stored as a salted PBKDF2-SHA256 hash with 600,000 rounds, and an account locks for 5 minutes after 5 wrong tries. A unit-test file checks registration, lockout, password changes and unknown users.</p>
+<p><strong>What I learned:</strong> Good security is often about what a program refuses to reveal. It never stores the password, and it shows the same error for an unknown username and a wrong password. It even does the same hashing work for unknown users, so the response time does not give away which usernames exist.</p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/secure-login/secure_login.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="evidence/secure-login/test_secure_login.py" target="_blank" rel="noopener noreferrer" aria-label="Unit tests (opens in a new tab)">Unit tests</a> | <a href="evidence/secure-login/README.md" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a></p>
 </article>
 <article class="card">
-<h3>[REPLACE: Artifact 6 title]</h3>
-<p class="artifact-meta">[REPLACE: source activity] | [REPLACE: type of work] | Skills: [REPLACE: skills shown]</p>
+<h3>Password Strength Checker</h3>
+<p class="artifact-meta">Python command-line project | Command-line tool | Skills: pattern checking, entropy, CSV reports, protecting sensitive data</p>
 <figure>
-<ul><li>[REPLACE: item 1]</li><li>[REPLACE: item 2]</li><li>[REPLACE: item 3]</li></ul>
-<figcaption>[REPLACE: caption]</figcaption>
+<ul><li>Length and mix of lowercase, uppercase, digits and symbols</li><li>Very common passwords and simple tweaks such as <code>password123</code> and <code>p@ssw0rd</code></li><li>Repeated characters like <code>aaa</code>, sequences like <code>abcd</code>, <code>1234</code> and <code>qwerty</code>, and a year at the end</li><li>Estimated entropy in bits, turned into a 0 to 100 score from Very Weak to Very Strong</li></ul>
+<figcaption>What the checker looks at before it rates a password.</figcaption>
 </figure>
-<p><strong>What I did:</strong> [REPLACE: one or two sentences on what you made]</p>
-<p><strong>What I learned:</strong> [REPLACE: a specific insight, not a generic one]</p>
+<p><strong>What I did:</strong> I built a tool that rates one password, typed without showing it on screen, or a whole CSV file of passwords. The CSV report replaces every password with <code>********</code> and adds the score, rating and the issues found.</p>
+<p><strong>What I learned:</strong> Adding a symbol does not make a password strong. A swap like <code>p@ssw0rd</code> is still a common password, so the checker converts those swaps back to letters before comparing, and length and unpredictability count for more than special characters.</p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/password-checker/password_checker.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="evidence/password-checker/README.md" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a> | <a href="evidence/password-checker/passwords_sample.csv" target="_blank" rel="noopener noreferrer" aria-label="Sample CSV (opens in a new tab)">Sample CSV</a></p>
 </article>
 </div>
 </section>
