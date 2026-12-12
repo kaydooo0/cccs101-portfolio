@@ -36,7 +36,7 @@
   --shadow:4px 4px 0 var(--color-ink);
   --speed:.3s;
   --ease:cubic-bezier(.4,0,.2,1);
-  --font-main:"Diario de Andy","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
+  --font-main:"Parens","Diario de Andy","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
   --font-code:"Courier Prime",Consolas,Menlo,"Courier New",monospace;
   --font-card:"Courier Prime","Courier New",Courier,monospace;   /* text inside the Projects page cards */
 }
@@ -82,6 +82,9 @@
   font-style:normal;
   font-display:swap;
 }
+/* Diario de Andy draws ( and ) as little flower ornaments. This family holds only those two characters (U+0028 and U+0029),
+   taken from Courier Prime, and sits first in --font-main, so parentheses stay readable. */
+@font-face{font-family:"Parens";src:url("../assets/fonts/CourierPrime-Regular.ttf") format("truetype");unicode-range:U+0028-0029;font-display:swap}
 /* 1b. Font: Courier Prime (SIL Open Font License). Used for the text inside the Projects page cards
    and for code. Card titles (h3) stay in Diario de Andy. */
 @font-face{font-family:"Courier Prime";src:url("../assets/fonts/CourierPrime-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}

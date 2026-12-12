@@ -30,52 +30,57 @@
 </header>
 <main id="main-content">
 <h1>Computing Across Fields</h1>
+<p>Computing is not only for computer people. These notes show how the same ideas I used in my projects, like reading inputs, checking conditions and sending alerts, help in other fields and in my own community.</p>
 <section id="applied-fields">
 <h2>Applied Fields</h2>
 <div class="card-grid">
 <article class="card">
-<h3>[REPLACE: Field 1]</h3>
-<p><strong>What computing does:</strong> [REPLACE: in your own words]</p>
-<p><strong>Why it matters here:</strong> [REPLACE: in your own words]</p>
+<h3>Disaster Response</h3>
+<p><strong>What computing does:</strong> Computers turn readings from rain gauges, river sensors and weather stations into forecasts and warnings. A program compares each number with danger levels, works out how fast the water is rising and decides which alert to send. My Flood Alert and Siren Escalation pseudocode does this on a small scale: it reads a water level every hour and picks one of four warning colors.</p>
+<p><strong>Why it matters here:</strong> PAGASA says the Philippine area of responsibility gets about 20 tropical cyclones a year, and about 8 or 9 of them cross the country. A warning that comes hours earlier gives families time to move, so fast and clear alert levels matter as much as the forecast. This is why the DOST's Project NOAH built weather sensors and flood and storm surge maps, and then turned them over to PAGASA and other agencies.</p>
 </article>
 <article class="card">
-<h3>[REPLACE: Field 2]</h3>
-<p><strong>What computing does:</strong> [REPLACE: in your own words]</p>
-<p><strong>Why it matters here:</strong> [REPLACE: in your own words]</p>
+<h3>Agriculture</h3>
+<p><strong>What computing does:</strong> Apps and databases turn details about one field into farming advice. In Rice Crop Manager, a farmer or extension worker enters the field location, the rice variety and the planting date, and the app sends back fertilizer and crop advice as a printout or a text message.</p>
+<p><strong>Why it matters here:</strong> Rice is the staple food in the Philippines, and fertilizer costs money. Advice made for one field instead of one average for everyone can help farmers use only what the crop needs. Because the advice can arrive by text message, it can still reach places with weak internet. The Rice Today article reports more than 3.5 million recommendations issued in the Philippines.</p>
 </article>
 </div>
 </section>
 <section id="emerging-tech">
-<h2>Emerging Technology: [REPLACE: technology name]</h2>
-<p>[REPLACE: explain in plain language, 3 to 5 sentences]</p>
+<h2>Emerging Technology: Internet of Things (IoT)</h2>
+<p>The Internet of Things, or IoT, means everyday objects that have a small computer and a sensor and can send their readings over a network. A river sensor, for example, measures the water level and sends the number to a server by itself, so nobody has to walk to the river. The server stores the readings and can raise an alert when the level passes a limit. In my Flood Alert pseudocode, INPUT H stands in for exactly this: an IoT sensor would supply the water level H every hour. IoT is called emerging because the devices keep getting cheaper and smaller, so they now show up in many more places.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tech-caption">
 <table>
-<caption id="tech-caption">[REPLACE: Benefit and risk of your technology]</caption>
+<caption id="tech-caption">Benefits and risks of IoT sensors</caption>
 <thead><tr><th scope="col">Aspect</th><th scope="col">Description</th></tr></thead>
 <tbody>
-<tr><th scope="row">Benefit</th><td>[REPLACE: one benefit]</td></tr>
-<tr><th scope="row">Risk</th><td>[REPLACE: one risk]</td></tr>
+<tr><th scope="row">Benefit: earlier warning</th><td>Sensors report day and night, so a rising river is noticed within minutes instead of whenever someone happens to check it.</td></tr>
+<tr><th scope="row">Benefit: safer checking</th><td>People do not have to go to a flooded riverbank to read a gauge, and one server can watch many sensors at once.</td></tr>
+<tr><th scope="row">Risk: weak security and privacy</th><td>Small, cheap devices can be left with weak passwords or old software, so someone could change or block the readings. NIST names cybersecurity and privacy as the main risks to manage with IoT devices.</td></tr>
+<tr><th scope="row">Risk: lost power or signal</th><td>A sensor that loses power or network during a storm goes silent, and a silent sensor can look like a safe river. The system has to notice when readings stop arriving.</td></tr>
 </tbody>
 </table>
 </div>
 </section>
 <section id="local-needs">
-<h2>A Local Technology Need</h2>
+<h2>A Local Technology Need: Flood Warnings for a Barangay</h2>
 <h3>The need</h3>
-<p>[REPLACE: describe in general terms only]</p>
+<p>Many barangays sit near a river, a creek or the coast, and a typhoon can raise the water in only a few hours. A barangay needs to know when the water is climbing and to tell residents quickly which alert level applies and when to leave. Where there is no sensor, a warning depends on someone watching the water and passing the message along.</p>
 <h3>Who is affected</h3>
-<p>[REPLACE: describe in general terms only]</p>
+<p>Families who live near the water are affected most, especially children, older people and people with disabilities, who need more time to move. Barangay officials and volunteers are affected too, because they decide when to sound the alarm. So are schools and small local businesses that have to close during a flood.</p>
 <h3>A computing solution</h3>
-<p>[REPLACE: describe in general terms only]</p>
+<p>A small IoT water level sensor sends its readings to a program like my Flood Alert pseudocode. The program compares each reading with the four levels (green, yellow, orange and red), checks how fast the water is rising, and sounds a siren or sends a text message at the higher levels. A simple screen lets barangay officials see the latest readings and past alerts. Text messages mean that residents do not need a smartphone data plan to get the warning.</p>
 <h3>A risk to manage</h3>
-<p>[REPLACE: describe in general terms only]</p>
+<p>A false alarm can make people ignore the next warning, and a missed alarm can be dangerous, so the alert levels must be tested with sample readings before they are used. The sensor can also lose power or signal, so the system should warn the officials when readings stop. The system should keep only the water levels and the phone numbers it needs, and it should follow the Data Privacy Act of 2012 when it handles contact lists.</p>
 </section>
 <aside>
 <h2>Sources</h2>
 <ul>
-<li><a href="https://example.com/replace-source-1" target="_blank" rel="noopener noreferrer">[REPLACE: Source 1 title]</a> (<cite>[REPLACE: book, article, or lesson title]</cite>)</li>
-<li><a href="https://example.com/replace-source-2" target="_blank" rel="noopener noreferrer">[REPLACE: Source 2 title]</a> (<cite>[REPLACE: book, article, or lesson title]</cite>)</li>
-<li><a href="https://example.com/replace-source-3" target="_blank" rel="noopener noreferrer">[REPLACE: Source 3 title]</a> (<cite>[REPLACE: book, article, or lesson title]</cite>)</li>
+<li><a href="https://www.pagasa.dost.gov.ph/climate/tropical-cyclone-information" target="_blank" rel="noopener noreferrer">PAGASA, Department of Science and Technology</a> (<cite>Tropical Cyclone Information</cite>): the yearly number of tropical cyclones.</li>
+<li><a href="https://pcieerd.dost.gov.ph/news/latest-news/273-dost-turns-over-project-noah-outputs-to-pagasa-phivolcs-and-other-agencies" target="_blank" rel="noopener noreferrer">DOST-PCIEERD</a> (<cite>DOST turns over Project NOAH outputs to PAGASA, PHIVOLCS and other agencies</cite>): the weather sensors and flood and storm surge maps.</li>
+<li><a href="https://ricetoday.irri.org/from-science-to-scale-how-rice-crop-manager-is-revolutionizing-farming-for-millions/" target="_blank" rel="noopener noreferrer">Rice Today, International Rice Research Institute</a> (<cite>From Science to Scale: How Rice Crop Manager Is Revolutionizing Farming for Millions</cite>): how Rice Crop Manager gives advice.</li>
+<li><a href="https://www.nist.gov/publications/considerations-managing-internet-things-iot-cybersecurity-and-privacy-risks-0" target="_blank" rel="noopener noreferrer">National Institute of Standards and Technology (NIST)</a> (<cite>Considerations for Managing Internet of Things (IoT) Cybersecurity and Privacy Risks</cite>): the risks of IoT devices.</li>
+<li><a href="https://www.privacy.gov.ph/data-privacy-act/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a> (<cite>Republic Act 10173, Data Privacy Act of 2012</cite>): protecting people's personal information.</li>
 </ul>
 </aside>
 </main>
