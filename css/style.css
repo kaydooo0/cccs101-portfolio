@@ -37,7 +37,8 @@
   --speed:.3s;
   --ease:cubic-bezier(.4,0,.2,1);
   --font-main:"Diario de Andy","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
-  --font-code:Consolas,Menlo,"Courier New",monospace;
+  --font-code:"Courier Prime",Consolas,Menlo,"Courier New",monospace;
+  --font-card:"Courier Prime","Courier New",Courier,monospace;   /* text inside the Projects page cards */
 }
 @property --scroll{syntax:"<number>";inherits:true;initial-value:0}
 /* Dark mode: manual choice (data-theme="dark") ... */
@@ -81,6 +82,12 @@
   font-style:normal;
   font-display:swap;
 }
+/* 1b. Font: Courier Prime (SIL Open Font License). Used for the text inside the Projects page cards
+   and for code. Card titles (h3) stay in Diario de Andy. */
+@font-face{font-family:"Courier Prime";src:url("../assets/fonts/CourierPrime-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("../assets/fonts/CourierPrime-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("../assets/fonts/CourierPrime-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("../assets/fonts/CourierPrime-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
 /* 2. Base */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--sky-space-top);-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
@@ -356,3 +363,15 @@ input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px
 .scroll-figure img{width:100%;height:auto;border-radius:0}
 .scroll-figure:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px}
 .evidence-links{margin-top:.75rem;overflow-wrap:anywhere}
+/* Projects page cards: Courier Prime for everything except the h3 title.
+   It is wider than the pixel font, so sizes are a little smaller and letter-spacing is reset. */
+.project-grid .card :is(p,figcaption,li){font-family:var(--font-card);font-size:1rem;line-height:1.55;letter-spacing:0}
+.project-grid .card .artifact-meta{font-size:.9rem;letter-spacing:0}
+.project-grid .card figcaption{font-size:.9rem}
+.project-grid .card strong{font-weight:700;letter-spacing:0}
+.project-grid .card ul{padding-left:1.25rem;margin:0 0 var(--space)}
+.project-grid .card li+li{margin-top:.35rem}
+.project-grid .card :is(pre,code){font-family:var(--font-code)}
+.project-grid .card pre{font-size:.8rem;line-height:1.5}
+.project-grid .card pre code{font-size:inherit}
+.project-grid .card p code,.project-grid .card figcaption code,.project-grid .card li code{font-size:.9em}

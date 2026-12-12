@@ -30,7 +30,7 @@
 <p>I picked these six artifacts because together they show how I think as a computing student: planning logic on paper with pseudocode and flowcharts, building command-line programs that store and process data, and protecting passwords and logins.</p>
 <section id="computational-thinking">
 <h2>Computational Thinking</h2>
-<div class="card-grid">
+<div class="card-grid project-grid">
 <article class="card">
 <h3>Water Tariff Billing Flowchart</h3>
 <p class="artifact-meta">Computational Thinking Portfolio, Problem Set 1 | Flowchart, pseudocode and trace tables | Skills: decomposition, selection with IF and ELSE IF, tiered calculations, tracing</p>
@@ -42,7 +42,7 @@
 </figure>
 <p><strong>What I did:</strong> I broke a municipal water bill into five sub-problems: inputs, tiered volume charge, subtotal, senior discount and surcharge. Then I wrote the pseudocode, drew the flowchart, and checked it with trace tables for 8, 28 and 42 cubic meters.</p>
 <p><strong>What I learned:</strong> In a tiered rate every higher branch has to carry the cost of the brackets below it, like 10 at 18.50 and then 15 at 24.00, and charge the new rate only on the excess. Tracing a test case step by step made me check that arithmetic instead of trusting it.</p>
-<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/computational-thinking-portfolio.pdf" target="_blank" rel="noopener noreferrer" aria-label="Full portfolio PDF (opens in a new tab)">Full portfolio PDF</a></p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="assets/evidence/computational-thinking-portfolio.pdf" target="_blank" rel="noopener noreferrer" aria-label="Full portfolio PDF (opens in a new tab)">Full portfolio PDF</a></p>
 </article>
 <article class="card">
 <h3>Flood Alert and Siren Escalation</h3>
@@ -86,13 +86,13 @@
 END</code></pre>
 <p><strong>What I did:</strong> I wrote a 12-hour monitoring loop for a river sensor. It keeps a running total and the peak level, picks one of four warning levels each hour, and ends with a summary of the peak, the average and the hours spent in critical status.</p>
 <p><strong>What I learned:</strong> A loop only works if the state it carries is updated on every pass. <code>previous_H = H</code> and <code>T = T + 1</code> sit at the very end so the next hour's rise rate starts from the right reading.</p>
-<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/computational-thinking-portfolio.pdf" target="_blank" rel="noopener noreferrer" aria-label="Full portfolio PDF (opens in a new tab)">Full portfolio PDF</a></p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="assets/evidence/computational-thinking-portfolio.pdf" target="_blank" rel="noopener noreferrer" aria-label="Full portfolio PDF (opens in a new tab)">Full portfolio PDF</a></p>
 </article>
 </div>
 </section>
 <section id="systems-cli">
 <h2>Systems and Command Line</h2>
-<div class="card-grid">
+<div class="card-grid project-grid">
 <article class="card">
 <h3>MCU Chronological Watchlist</h3>
 <p class="artifact-meta">Python command-line project | Command-line program | Skills: Python standard library, system information, saving data to JSON</p>
@@ -102,7 +102,7 @@ END</code></pre>
 </figure>
 <p><strong>What I did:</strong> I built a menu-driven program that lists the MCU titles in watch order, lets me mark them watched, searches by title and shows my progress. Progress is saved to a JSON file beside the script.</p>
 <p><strong>What I learned:</strong> Python's <code>platform</code> module lets a program ask the system about itself, so the hardware details on screen are read live instead of typed in. Saving progress to a file also showed me that a program only remembers things between runs if it writes them down.</p>
-<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/mcu-watchlist/mcu_watchlist.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="evidence/mcu-watchlist/README.txt" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a></p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="assets/evidence/mcu-watchlist/mcu_watchlist.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="assets/evidence/mcu-watchlist/README.txt" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a></p>
 </article>
 <article class="card">
 <h3>Campus Lost and Found Manager</h3>
@@ -113,13 +113,13 @@ END</code></pre>
 </figure>
 <p><strong>What I did:</strong> I made a program that records lost and found items on campus, then lets the user show, search, update, delete and summarize them. Items are saved in <code>lost.csv</code> and <code>found.csv</code>, and every action is written to an activity log.</p>
 <p><strong>What I learned:</strong> User input has to be checked before it is used. Small helper functions such as <code>get_whole_number()</code> and <code>get_date()</code> keep asking until the answer is valid, so a typo never crashes the menu. Splitting the data into two files also meant a lost item must move to <code>found.csv</code> once it is claimed.</p>
-<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/lost-and-found/main.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="evidence/lost-and-found/README.md" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a> | <a href="evidence/lost-and-found/dev_log.md" target="_blank" rel="noopener noreferrer" aria-label="Dev log (opens in a new tab)">Dev log</a> | <a href="https://youtu.be/H4c9ruli8is" target="_blank" rel="noopener noreferrer" aria-label="Demo video (opens in a new tab)">Demo video</a></p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="assets/evidence/lost-and-found/main.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="assets/evidence/lost-and-found/README.md" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a> | <a href="assets/evidence/lost-and-found/dev_log.md" target="_blank" rel="noopener noreferrer" aria-label="Dev log (opens in a new tab)">Dev log</a> | <a href="https://youtu.be/H4c9ruli8is" target="_blank" rel="noopener noreferrer" aria-label="Demo video (opens in a new tab)">Demo video</a></p>
 </article>
 </div>
 </section>
 <section id="networking-security">
 <h2>Networking and Security</h2>
-<div class="card-grid">
+<div class="card-grid project-grid">
 <article class="card">
 <h3>Secure Login System</h3>
 <p class="artifact-meta">Python command-line project | Command-line application with unit tests | Skills: password hashing, salting, CSV storage, account lockout, testing</p>
@@ -129,7 +129,7 @@ END</code></pre>
 </figure>
 <p><strong>What I did:</strong> I wrote a login system that registers users, logs them in and changes passwords. Each password is stored as a salted PBKDF2-SHA256 hash with 600,000 rounds, and an account locks for 5 minutes after 5 wrong tries. A unit-test file checks registration, lockout, password changes and unknown users.</p>
 <p><strong>What I learned:</strong> Good security is often about what a program refuses to reveal. It never stores the password, and it shows the same error for an unknown username and a wrong password. It even does the same hashing work for unknown users, so the response time does not give away which usernames exist.</p>
-<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/secure-login/secure_login.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="evidence/secure-login/test_secure_login.py" target="_blank" rel="noopener noreferrer" aria-label="Unit tests (opens in a new tab)">Unit tests</a> | <a href="evidence/secure-login/README.md" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a></p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="assets/evidence/secure-login/secure_login.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="assets/evidence/secure-login/test_secure_login.py" target="_blank" rel="noopener noreferrer" aria-label="Unit tests (opens in a new tab)">Unit tests</a> | <a href="assets/evidence/secure-login/README.md" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a></p>
 </article>
 <article class="card">
 <h3>Password Strength Checker</h3>
@@ -140,7 +140,7 @@ END</code></pre>
 </figure>
 <p><strong>What I did:</strong> I built a tool that rates one password, typed without showing it on screen, or a whole CSV file of passwords. The CSV report replaces every password with <code>********</code> and adds the score, rating and the issues found.</p>
 <p><strong>What I learned:</strong> Adding a symbol does not make a password strong. A swap like <code>p@ssw0rd</code> is still a common password, so the checker converts those swaps back to letters before comparing, and length and unpredictability count for more than special characters.</p>
-<p class="evidence-links"><strong>Evidence:</strong> <a href="evidence/password-checker/password_checker.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="evidence/password-checker/README.md" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a> | <a href="evidence/password-checker/passwords_sample.csv" target="_blank" rel="noopener noreferrer" aria-label="Sample CSV (opens in a new tab)">Sample CSV</a></p>
+<p class="evidence-links"><strong>Evidence:</strong> <a href="assets/evidence/password-checker/password_checker.py" target="_blank" rel="noopener noreferrer" aria-label="Source code (opens in a new tab)">Source code</a> | <a href="assets/evidence/password-checker/README.md" target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)">README</a> | <a href="assets/evidence/password-checker/passwords_sample.csv" target="_blank" rel="noopener noreferrer" aria-label="Sample CSV (opens in a new tab)">Sample CSV</a></p>
 </article>
 </div>
 </section>
