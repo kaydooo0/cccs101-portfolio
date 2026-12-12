@@ -1,4 +1,5 @@
-/* PART 1: Sun/moon light/dark toggle. Remembers the choice; with no choice, the device setting is used (see style.css). */
+/* PART 1: Sun/moon light/dark toggle. The button is the pixel sun (light mode); pressing it swings in the pixel moon (dark mode) and back.
+   Remembers the choice; with no choice, the device setting is used (see style.css). */
 (function () {
   var root = document.documentElement;
   var saved = null;
@@ -14,18 +15,25 @@
   document.addEventListener("DOMContentLoaded", function () {
     var btn = document.getElementById("theme-toggle");
     if (!btn) { return; }
-    /* Icon-only button: the label names what a click will do. The sun/moon icon itself is switched by CSS. */
+    /* Sprite-only button: the label names what a click will do. The sun/moon swap itself is done by CSS (--night in style.css). */
     function label() {
       var text = isDark() ? "Switch to light mode" : "Switch to dark mode";
       btn.setAttribute("aria-label", text);
       btn.setAttribute("title", text);
     }
     label();
+    var burstTimer = null;
     btn.addEventListener("click", function () {
       var next = isDark() ? "light" : "dark";
       root.setAttribute("data-theme", next);
       label();
       try { localStorage.setItem("theme", next); } catch (e) {}
+      /* Restart the sparkle burst (CSS class .swap) on every press */
+      btn.classList.remove("swap");
+      void btn.offsetWidth;
+      btn.classList.add("swap");
+      window.clearTimeout(burstTimer);
+      burstTimer = window.setTimeout(function () { btn.classList.remove("swap"); }, 900);
     });
   });
 })();
