@@ -27,8 +27,17 @@
   --p1:clamp(0,calc(var(--scroll)*2),1);
   --p2:clamp(0,calc(var(--scroll)*2 - 1),1);
   --ground:clamp(0,calc((var(--scroll) - .6)*2.5),1);
-  --sky-top:color-mix(in srgb,var(--sky-ground-top) calc(var(--p2)*100%),color-mix(in srgb,var(--sky-air-top) calc(var(--p1)*100%),var(--sky-space-top)));
-  --sky-bottom:color-mix(in srgb,var(--sky-ground-bottom) calc(var(--p2)*100%),color-mix(in srgb,var(--sky-air-bottom) calc(var(--p1)*100%),var(--sky-space-bottom)));
+  --mix-air:calc(var(--p1)*100%);
+  --mix-ground:calc(var(--p2)*100%);
+  /* each --part is "color percentage", so color-mix() only receives var() where the W3C validator accepts it */
+  --part-air-top:var(--sky-air-top) var(--mix-air);
+  --part-ground-top:var(--sky-ground-top) var(--mix-ground);
+  --sky-mid-top:color-mix(in srgb,var(--part-air-top),var(--sky-space-top));
+  --sky-top:color-mix(in srgb,var(--part-ground-top),var(--sky-mid-top));
+  --part-air-bottom:var(--sky-air-bottom) var(--mix-air);
+  --part-ground-bottom:var(--sky-ground-bottom) var(--mix-ground);
+  --sky-mid-bottom:color-mix(in srgb,var(--part-air-bottom),var(--sky-space-bottom));
+  --sky-bottom:color-mix(in srgb,var(--part-ground-bottom),var(--sky-mid-bottom));
   --portrait-size:220px;               /* ONE size for the home portrait and the About photo */
   --radius:1rem;                       /* big boxes: cards, panels, tables, code blocks. Buttons and fields use .8rem */
   --space:1rem;
@@ -40,7 +49,6 @@
   --font-code:"Courier Prime",Consolas,Menlo,"Courier New",monospace;
   --font-card:"Courier Prime","Courier New",Courier,monospace;   /* text inside the Projects page cards */
 }
-@property --scroll{syntax:"<number>";inherits:true;initial-value:0}
 /* Dark mode: manual choice (data-theme="dark") ... */
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -93,7 +101,7 @@
 @font-face{font-family:"Courier Prime";src:url("../assets/fonts/CourierPrime-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
 /* 2. Base */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--sky-space-top);-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+html{scroll-behavior:smooth;background:var(--sky-space-top);text-size-adjust:100%;overflow-x:hidden}
 body{margin:0;min-height:100vh;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);overflow-x:hidden;font-family:var(--font-main);font-size:1.25rem;line-height:1.5;letter-spacing:.02em;color:var(--color-ink)}
 img,svg,video{max-width:100%}
 img{height:auto;display:block}
@@ -109,34 +117,27 @@ strong{letter-spacing:.08em}
 section{scroll-margin-top:1rem}
 /* 2a. Custom cursor. Light mode: Gojo head for the normal pointer, pointing hand over anything clickable.
    Dark mode: Geto head for the normal pointer, nunchucks over anything clickable (rules further down).
-   Each rule has a plain url() fallback first, then an image-set() with a sharper 2x version for HD screens.
    The numbers after the images are the "hotspot" (the point that actually clicks, in CSS px). Text fields keep the browser's I-beam. */
 html{
   cursor:url("../assets/cursors/cursor-default.png") 3 0,auto;
-  cursor:image-set(url("../assets/cursors/cursor-default.png") 1x,url("../assets/cursors/cursor-default@2x.png") 2x) 3 0,auto;
 }
 a,button,summary,select,[role="button"],input[type="submit"],input[type="button"],input[type="checkbox"],input[type="radio"]{
   cursor:url("../assets/cursors/cursor-pointer.png") 3 0,pointer;
-  cursor:image-set(url("../assets/cursors/cursor-pointer.png") 1x,url("../assets/cursors/cursor-pointer@2x.png") 2x) 3 0,pointer;
 }
 /* Dark mode, chosen with the toggle (data-theme="dark") ... */
 :root[data-theme="dark"]{
   cursor:url("../assets/cursors/cursor-dark-default.png") 16 0,auto;
-  cursor:image-set(url("../assets/cursors/cursor-dark-default.png") 1x,url("../assets/cursors/cursor-dark-default@2x.png") 2x) 16 0,auto;
 }
 :root[data-theme="dark"] :is(a,button,summary,select,[role="button"],input[type="submit"],input[type="button"],input[type="checkbox"],input[type="radio"]){
   cursor:url("../assets/cursors/cursor-dark-pointer.png") 2 0,pointer;
-  cursor:image-set(url("../assets/cursors/cursor-dark-pointer.png") 1x,url("../assets/cursors/cursor-dark-pointer@2x.png") 2x) 2 0,pointer;
 }
 /* ... or the device setting, unless the visitor chose light (same rule as the dark colors above) */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     cursor:url("../assets/cursors/cursor-dark-default.png") 16 0,auto;
-    cursor:image-set(url("../assets/cursors/cursor-dark-default.png") 1x,url("../assets/cursors/cursor-dark-default@2x.png") 2x) 16 0,auto;
   }
   :root:not([data-theme="light"]) :is(a,button,summary,select,[role="button"],input[type="submit"],input[type="button"],input[type="checkbox"],input[type="radio"]){
     cursor:url("../assets/cursors/cursor-dark-pointer.png") 2 0,pointer;
-    cursor:image-set(url("../assets/cursors/cursor-dark-pointer.png") 1x,url("../assets/cursors/cursor-dark-pointer@2x.png") 2x) 2 0,pointer;
   }
 }
 /* 2b. Scroll sky: four fixed layers behind the page (sky, clouds, stars, ground) */
@@ -258,7 +259,7 @@ nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin:0;paddi
 nav a,.logo,.btn,button{--lift:5px;text-decoration:none;
   background:var(--color-surface);color:var(--color-ink);border:2px solid var(--color-ink);border-radius:.8rem;
   box-shadow:0 var(--lift) 0 var(--color-ink),inset 0 2px 0 color-mix(in srgb,white 35%,transparent);
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;
+  touch-action:manipulation;user-select:none;
   transition:transform .4s cubic-bezier(.34,1.7,.64,1),box-shadow .4s cubic-bezier(.34,1.7,.64,1),background-color .2s var(--ease),color .2s var(--ease)}
 @media (hover:hover){
   nav a:hover,.logo:hover,.btn:hover,button:hover{background:var(--color-hover);color:var(--color-on-accent);transform:translateY(-2px);box-shadow:0 calc(var(--lift) + 2px) 0 var(--color-ink),inset 0 2px 0 color-mix(in srgb,white 35%,transparent)}
@@ -279,21 +280,20 @@ footer{margin-bottom:14vh}
 .btn,button{display:inline-block;font:inherit;font-size:1.3rem;font-weight:400;padding:.6rem 1.2rem}
 button{margin-top:var(--space)}
 /* Sun / moon toggle: the button IS the pixel sun. Press it and the sun swings away on an arc while the pixel moon rises in; press again and they swap back.
-   --night (0 = light mode, 1 = dark mode) drives both sprites and is transitioned, so the swing glides. Where the browser cannot animate it, the swap is simply instant. */
-@property --night{syntax:"<number>";inherits:true;initial-value:0}
-.theme-toggle{--night:0;--arm:22px;position:relative;display:block;grid-area:toggle;justify-self:end;margin:0;padding:0;width:56px;height:56px;border:0;border-radius:.8rem;background:none;box-shadow:none;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  transition:--night .8s cubic-bezier(.45,0,.2,1),transform .35s cubic-bezier(.34,1.7,.64,1)}
+   --night (0 = light mode, 1 = dark mode) drives both sprites; the arm rotation and sprite opacity are transitioned, so the swing glides. */
+.theme-toggle{--night:0;--arm:22px;position:relative;display:block;grid-area:toggle;justify-self:end;margin:0;padding:0;width:56px;height:56px;border:0;border-radius:.8rem;background:none;box-shadow:none;color:inherit;touch-action:manipulation;
+  transition:transform .35s cubic-bezier(.34,1.7,.64,1)}
 :root[data-theme="dark"] .theme-toggle{--night:1}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-toggle{--night:1}}
 .theme-toggle:hover{background:none;box-shadow:none;transform:translateY(-3px)}
 .theme-toggle:active{background:none;box-shadow:none;transform:translateY(1px)}
 .theme-toggle:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
 /* The arm turns 180 degrees around a pivot below the button: the sun sits at the top end, the moon at the bottom end (hidden). */
-.theme-toggle .arm{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;translate:0 var(--arm);rotate:calc(var(--night)*180deg)}
+.theme-toggle .arm{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;translate:0 var(--arm);rotate:calc(var(--night)*180deg);transition:rotate .8s cubic-bezier(.45,0,.2,1)}
 .theme-toggle .orb{position:absolute;left:0;top:0;display:block;background-repeat:no-repeat;image-rendering:pixelated;pointer-events:none}
-.theme-toggle .orb-sun{width:56px;height:56px;translate:-50% calc(-50% - var(--arm));background-image:url("../assets/images/space/sun.png");background-size:auto 56px;opacity:clamp(0,calc(1.7 - var(--night)*2.5),1);filter:drop-shadow(0 0 6px rgba(255,150,30,.7));animation:boil 1s steps(4,end) infinite}
+.theme-toggle .orb-sun{width:56px;height:56px;translate:-50% calc(-50% - var(--arm));background-image:url("../assets/images/space/sun.png");background-size:auto 56px;opacity:clamp(0,calc(1.7 - var(--night)*2.5),1);filter:drop-shadow(0 0 6px rgba(255,150,30,.7));animation:boil 1s steps(4,end) infinite;transition:opacity .25s linear .27s}
 /* The moon is the pixel crescent (85 x 85 with its soft glow built in). It is shown at its real size so every pixel stays sharp; the crescent itself is about 50px wide. */
-.theme-toggle .orb-moon{width:85px;height:85px;translate:-50% calc(-50% + var(--arm));rotate:180deg;background-image:url("../assets/images/space/moon-crescent.png");background-size:100% 100%;opacity:clamp(0,calc(var(--night)*2.5 - .7),1);filter:drop-shadow(0 0 5px rgba(255,238,185,.45))}
+.theme-toggle .orb-moon{width:85px;height:85px;translate:-50% calc(-50% + var(--arm));rotate:180deg;background-image:url("../assets/images/space/moon-crescent.png");background-size:100% 100%;opacity:clamp(0,calc(var(--night)*2.5 - .7),1);filter:drop-shadow(0 0 5px rgba(255,238,185,.45));transition:opacity .25s linear .27s}
 /* Burst of sparkles when the button is pressed (JS adds .swap for a moment) */
 .theme-toggle .burst{position:absolute;inset:0;pointer-events:none}
 .theme-toggle .burst .spark{--z:1;left:50%;top:50%;opacity:0;animation:none}
@@ -318,7 +318,7 @@ figure img,.avatar{border-radius:var(--radius)}
 figcaption{font-size:1.05rem;margin-top:.4rem}
 pre{background:var(--color-code-bg);color:var(--color-code-text);padding:var(--space);overflow-x:auto;border-radius:var(--radius)}
 pre,code{font-family:var(--font-code);font-size:.95rem;letter-spacing:0}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;padding:0 4px 4px 0}  /* the padding leaves room for the table's shadow */
+.table-wrap{overflow-x:auto;max-width:100%;padding:0 4px 4px 0}  /* the padding leaves room for the table's shadow */
 table{border-collapse:separate;border-spacing:0;width:100%;background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius);box-shadow:var(--shadow)}
 caption{font-size:1.3rem;text-align:left;padding:.5rem 0}
 th,td{border:0;border-right:2px solid var(--color-ink);border-bottom:2px solid var(--color-ink);padding:.7rem 1rem;text-align:left}
@@ -421,7 +421,7 @@ input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px
 }
 
 /* Projects page: tall flowchart scrolls inside its card; evidence links under each artifact */
-.scroll-figure{max-height:30rem;overflow:auto;border:2px solid var(--color-ink);border-radius:var(--radius);background:#fff;-webkit-overflow-scrolling:touch}
+.scroll-figure{max-height:30rem;overflow:auto;border:2px solid var(--color-ink);border-radius:var(--radius);background:#fff}
 .scroll-figure img{width:100%;height:auto;border-radius:0}
 .scroll-figure:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px}
 .evidence-links{margin-top:.75rem;overflow-wrap:anywhere}

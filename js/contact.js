@@ -1,6 +1,4 @@
-/* Contact form: sends the message through FormSubmit (https://formsubmit.co) to Schyd's Gmail.
-   Without JavaScript the form still works: the browser posts it straight to FormSubmit (see the form's action).
-   With JavaScript the message is sent in the background, so the visitor stays on this page and sees a short status message. */
+
 (function () {
   var form = document.getElementById("contact-form");
   var status = document.getElementById("form-status");
