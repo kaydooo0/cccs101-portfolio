@@ -382,7 +382,7 @@ input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px
 .project-grid .card pre code{font-size:inherit}
 .project-grid .card p code,.project-grid .card figcaption code,.project-grid .card li code{font-size:.9em}
 
-/* Glow on hover: nav buttons glow pink (the site hover color), the button for the current page glows cyan, and the logo glows too.
+/* Glow on hover: every button glows. Nav buttons, the logo, .btn links and form buttons glow pink (the site hover color), the button for the current page glows cyan, and the theme toggle glows yellow.
    Only for devices that really hover, and not while a button is pressed (:active keeps its pressed-in look). */
 @media (hover:hover){
   nav a:hover:not(:active){
@@ -402,6 +402,20 @@ input:focus,textarea:focus{outline:3px solid var(--color-ink);outline-offset:2px
       0 0 10px 2px color-mix(in srgb,var(--color-hover) 90%,transparent),
       0 0 26px 6px color-mix(in srgb,var(--color-hover) 55%,transparent),
       0 0 48px 10px color-mix(in srgb,var(--color-hover) 30%,transparent);
+  }
+  /* The other buttons: the .btn links on the home page and the Send message button glow pink like the nav; the sun/moon toggle glows yellow */
+  .btn:hover:not(:active),
+  button:not(.theme-toggle):not(:disabled):hover:not(:active){
+    box-shadow:0 calc(var(--lift) + 2px) 0 var(--color-ink),inset 0 2px 0 color-mix(in srgb,white 35%,transparent),
+      0 0 10px 2px color-mix(in srgb,var(--color-hover) 90%,transparent),
+      0 0 26px 6px color-mix(in srgb,var(--color-hover) 55%,transparent),
+      0 0 48px 10px color-mix(in srgb,var(--color-hover) 30%,transparent);
+  }
+  .theme-toggle:hover:not(:active){
+    box-shadow:2px 2px 0 var(--toggle-ink),
+      0 0 10px 2px color-mix(in srgb,var(--toggle-yellow) 90%,transparent),
+      0 0 26px 6px color-mix(in srgb,var(--toggle-yellow) 55%,transparent),
+      0 0 48px 10px color-mix(in srgb,var(--toggle-yellow) 30%,transparent);
   }
   .logo:hover .logo-mark{transform:scale(1.12) rotate(-8deg)}
   .logo:hover .logo-mark .o{fill:var(--color-on-accent)}
