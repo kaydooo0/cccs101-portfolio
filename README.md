@@ -8,7 +8,7 @@
 
 **Live site:** https://kaydooo0.github.io/cccs101-portfolio
 
-**Youtube video** 
+**Youtube video** https://youtu.be/83AGMT3tCwg 
 
 ## Pages
 
